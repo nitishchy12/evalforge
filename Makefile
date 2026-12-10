@@ -17,6 +17,7 @@ evaluate:
 benchmarks:
 	uv run --locked evalforge audit
 	uv run --locked evalforge labs audit
+	uv run --locked python -m app.extensions audit
 docs:
 	uv run --locked --group docs mkdocs build
 build:

@@ -1,0 +1,6 @@
+{
+  "name": "Two-task offline smoke comparison",
+  "task_ids": ["math-draw", "instruction-dispatch"],
+  "max_requests": 4,
+  "budget_usd": 0
+}

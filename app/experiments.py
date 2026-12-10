@@ -83,8 +83,9 @@ def now() -> datetime:
     return datetime.now(UTC)
 
 
-def create(engine: Engine, config: Config) -> str:
-    available = load_tasks()
+def create(engine: Engine, config: Config, *, dataset_root: Path | None = None) -> str:
+    """Snapshot a bundled dataset or an operator-selected, manifest-validated directory."""
+    available = load_tasks() if dataset_root is None else load_tasks(dataset_root)
     tasks = [
         t
         for t in available
@@ -104,7 +105,9 @@ def create(engine: Engine, config: Config) -> str:
     )
     provenance = {
         "dataset_version": tasks[0].version,
-        "dataset_sha256": dataset_checksum(),
+        "dataset_sha256": dataset_checksum()
+        if dataset_root is None
+        else dataset_checksum(dataset_root),
         "git_commit": git.stdout.strip() if git and git.returncode == 0 else None,
         "rubric_version": tasks[0].version,
         **evaluation_versions(),

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from app.access import owner_token, state_directory
 from app.benchmark import load_tasks
-from app.experiments import Config, create, execute, report
+from app.experiments import Config, check_limits, create, estimate, execute, report
 from app.reporting import export
 from app.storage import database
 from app.verifiers import control_report
@@ -19,6 +19,13 @@ def main():
     demo = subs.add_parser("demo", help="Run both fixture profiles and save exports")
     demo.add_argument("--output", type=Path, default=Path("var/reports"))
     demo.add_argument("--split", choices=["development", "heldout"], default="development")
+    run = subs.add_parser("run", help="Run an experiment from a JSON configuration")
+    run.add_argument("config", type=Path)
+    run.add_argument("--dry-run", action="store_true", help="Validate inputs and budget")
+    run.add_argument("--output", type=Path, default=Path("var/reports"))
+    download = subs.add_parser("export", help="Export a persisted run to standard output")
+    download.add_argument("id")
+    download.add_argument("format", choices=["json", "md", "csv", "html"])
     audit = subs.add_parser("audit", help="Validate the dataset and its labeled controls")
     audit.add_argument("--output", type=Path)
     labs = subs.add_parser(
@@ -31,6 +38,15 @@ def main():
     grade.add_argument("task")
     grade.add_argument("response", type=Path, help="UTF-8 response file")
     args = parser.parse_args()
+    if args.command == "export":
+        engine = database()
+        try:
+            print(export(report(engine, args.id), args.format)[0], end="")
+        except KeyError:
+            parser.error("Unknown experiment")
+        finally:
+            engine.dispose()
+        return
     if args.command == "labs":
         from app.labs import audit_labs, grade_lab, list_labs
 
@@ -67,11 +83,34 @@ def main():
         if results["false_positives"] or results["false_negatives"] or results["errors"]:
             raise SystemExit(1)
         return
+    if args.command == "run":
+        try:
+            config = Config.model_validate_json(args.config.read_bytes())
+            tasks = [
+                t.id
+                for t in load_tasks()
+                if t.split == config.split and (not config.task_ids or t.id in config.task_ids)
+            ]
+            if not tasks or set(config.task_ids) - set(tasks):
+                raise ValueError("Unknown task or split mismatch")
+            attempts, cost = estimate([config.a, config.b], len(tasks))
+            check_limits(config, attempts, cost)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        if args.dry_run:
+            print(
+                json.dumps(
+                    {"tasks": tasks, "maximum_attempts": attempts, "reserved_usd": str(cost)}
+                )
+            )
+            return
+    else:
+        config = Config(split=args.split)
     if args.output.parts[:1] == ("var",):
         state_directory()
     engine = database()
     try:
-        rid = create(engine, Config(split=args.split))
+        rid = create(engine, config)
         execute(engine, rid)
         data = report(engine, rid)
         folder = args.output / rid

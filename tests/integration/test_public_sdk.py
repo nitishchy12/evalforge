@@ -33,5 +33,14 @@ def test_public_sdk_round_trip(tmp_path):
             assert len(catalog) >= 4
             result = client.post("/labs/page-window/grade", headers=headers, json={"response": "0"})
             assert result.status_code == 200 and result.json()["passed"] is False
+            stored = client.post(
+                "/labs/line-delivery/submissions",
+                headers=headers,
+                json={"response": '["right","load","right","drop"]'},
+            )
+            assert stored.status_code == 201 and stored.json()["result"]["passed"]
+            path = "/labs/submissions/" + stored.json()["id"]
+            assert client.get(path).status_code == 401
+            assert client.get(path, headers=headers).json() == stored.json()
     finally:
         engine.dispose()
