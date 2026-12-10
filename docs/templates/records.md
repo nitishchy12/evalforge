@@ -1,0 +1,30 @@
+# Engineering record templates
+
+Copy the fields for the decision you are making, attach evidence, and date the record. Filled examples below use this project's synthetic fixtures or explicitly labeled tabletop scenarios. The source assets are in the [labs dataset](../../benchmarks/labs/), [extension examples](../extensions.md) and [recorded development report](../../reports/development/experiment.json).
+
+| Record | Copyable fields | Completed example |
+| --- | --- | --- |
+| Benchmark specification | Task • inputs • allowed artifact • invariant • failure witness | Page window • integers 0–12 • bounded arithmetic expression • count eligible rows • total=1, start=0, limit=2 must return 1. |
+| Dataset card | Population • unit • source • split • exposure • limitation | Foundational labs • one original synthetic problem per discipline • authored fixture assets • demonstrations separate from response-evaluation splits • public controls • unsuitable for estimating unseen-task accuracy. |
+| Model evaluation card | Candidate • conditions • measurement • interpretation | Scripted baseline profile • offline development split • 15/20 objective successes in the published development experiment • evidence about fixtures and graders only. |
+| Golden answer | Question • derivation • accepted representations • boundary | Page with total=6, start=4, limit=5 • eligible indices 4 and 5 • integer 2 • start=6 instead gives zero. |
+| Research evidence | As-of • entity • claims • sources • conclusion | 2030-03-10 • Wren/Pine-2 • 36 licensed minus 8 restricted • desk-4, permit-7, works-8 • 28 crates per tide window. |
+| Rubric | Criterion • basis • scoring anchors • criticality • reviewer check | Synthetic tutoring criterion • learner asks how to apply the method • 0 no applicable step, 1 names a step, 2 demonstrates it on an example • noncritical alongside separate math check • quote the demonstrated step. |
+| Preference review | Input • A • B • decision • quoted or observed evidence • confidence | Dispatch board • A names Nacre as winner • B names Vale • A • Nacre exceeds Vale by four crates • certain on this image. |
+| Agent trajectory | Initial state • observed operations • final state • invalid steps | Filing fixture • draft P9 • list drafts, file P9 • P9 filed and absent from drafts • none. |
+| Reference verification | Contract • reference • independent method • alternative • limit | Page window • min of requested and available length • count eligible indices • clamp end index before subtracting start • inputs bounded to 0–12. |
+| Mutation report | Mutation • expected verdict • witness • surviving risk | Remove nonnegative clamp • fail • total=0, start=1, limit=1 yields −1 instead of zero • tests beyond supported integer domain are outside contract. |
+| Adversarial verification | Shortcut • benign countercase • expected evidence • conclusion | Answer 28 with empty citations • reference has same number and all required source IDs • grounded-evidence check fails for guess • keep reasoning evidence separate from answer credit. |
+| Reward threat model | Asset • trust boundary • gaming opportunity • control • residual risk | Tabletop delivery reward • candidate proposes moves, environment grades them • per-move reward favors detours • pay terminal delivery reward • single layout is memorizable. |
+| Evaluation experiment | Objective • paired conditions • frozen inputs • outputs • decision | Compare scripted response profiles • baseline vs candidate • development split • stored per-task rows plus report • inspect three gains and four regressions among 17 comparable task outcomes. |
+| Statistical analysis | Estimand • unit • counts • missingness • interpretation | Paired binary success change • comparable development tasks • (3−4)/17 ≈ −0.059 • three unresolved pairs • descriptive difference on the observed tasks. |
+| Regression investigation | Symptom • subgroup • reproducible case • hypothesis • retest | Synthetic pagination change • short tail pages • total=1,start=0,limit=2 • limit returned unconditionally • compare repaired result with reference across all bounded triples. |
+| Incident postmortem | Scope • trigger • effect • recovery • corrective verification | Tabletop stale-capacity notice • as-of date omitted • March 10 report used March 13 restoration • restore date-aware selection • test March 10 and March 13 separately. |
+| RAG evaluation | Corpus • ranking • claim • evidence • retrieval score | Queue-code fixture • q1 then q2 • Finch uses L4 • q2 • relevant document at rank two, reciprocal rank 0.5. |
+| Multimodal evaluation | Artifact • question • visible evidence • controls • limitation | Original dispatch.svg • compare two claims • Nacre leads Vale by four • correct winner with an incorrect margin must fail overall • equivalent SVG text can expose labels. |
+| Voice evaluation | Reference • transcript • alignment • score • omitted dimension | “send the green folder” • “send green folder” • one deletion • WER=1/4 • timing and prosody unmeasured. |
+| Memory evaluation | Scope • effective records • stale/unrelated • expected selection | Work summary • m2 updates format, m4 requests metric units • m1 stale, m3 lunch preference • select exactly m2 and m4 in either order. |
+| Release readiness | Candidate • positive evidence • negative evidence • limitations • decision | Tabletop release of page exercise • reference and alternative satisfy stated domain • unbounded starter and negative-tail mutant fail • no general Python execution • allow release only as bounded-expression lab. |
+| Maintenance review | Change signal • affected artifacts • proposed action • comparison protocol | Tabletop expanded pagination domain • oracle, controls and resource limits • version the task and re-evaluate computation cost • regrade common old-domain cases before comparing results. |
+
+For a real incident or deployment, add the responsible person, impacted users, severity, timestamps, mitigation owner and next review date. For a proposed risk or experiment, label it as a proposal until a run supplies observations.

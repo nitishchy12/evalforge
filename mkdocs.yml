@@ -1,5 +1,7 @@
 site_name: EvalForge
 site_description: Run, inspect and reproduce AI evaluations
+exclude_docs: |
+  !/templates/**
 repo_url: https://github.com/nitishchy12/evalforge
 plugins:
   - search
