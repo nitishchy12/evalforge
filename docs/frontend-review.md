@@ -24,7 +24,7 @@ Reviewed public documentation on 10 December 2026. These are interaction pattern
 
 ## REST endpoint to workflow matrix
 
-Paths below omit the local browser proxy prefix `/api`. OpenAPI at `/docs` exposes the runtime schemas. FastAPI protects evaluation data with the owner's bearer token. Only the health endpoint is deliberately unauthenticated among the listed application endpoints. The static demonstration reads published assets locally. The matrix identifies API contracts and where those data belong; some equivalent reads are combined by the report endpoint.
+Paths below omit the local browser proxy prefix `/api`. OpenAPI at `/docs` exposed 37 application operations in the verified build. FastAPI protects evaluation data with the owner's bearer token. Only the health endpoint is deliberately unauthenticated among the listed application endpoints. The static demonstration reads published assets locally. Some equivalent reads are combined by the report endpoint; a row does not imply that the browser calls every URL in that row.
 
 | API method and path | Interface responsibility |
 | --- | --- |
@@ -39,12 +39,13 @@ Paths below omit the local browser proxy prefix `/api`. OpenAPI at `/docs` expos
 | GET /experiments/{rid}/export/{fmt} | Download a report in JSON, Markdown, HTML or CSV with its assessment basis. |
 | GET /review-queue; POST /review-queue/{rid} | List eligible completed runs and retrieve identity-restricted task progress. The response contains no candidate names or canonical sides. |
 | POST /review-queue/{rid}/tasks/{tid}/blind; POST /review-queue/draft/{token} | Retrieve a blinded assignment with supported draft fields, and save work in progress separately from the final judgment. |
-| POST /experiments/{rid}/tasks/{tid}/blind; POST /reviews/{token} | Acquire one reviewer-specific assignment, then submit its evaluation against the displayed order. |
-| POST /experiments/{rid}/tasks/{tid}/resolve; POST /experiments/{rid}/tasks/{tid}/judge | Adjudication with an existing assessed review and optional judge evaluation. Distinguish adjudication history from a new blind assignment. |
+| POST /experiments/{rid}/tasks/{tid}/blind; POST /reviews/{token} | The original assignment route remains available to existing callers; the browser uses the review queue above and submits against the displayed order through the token route. |
+| POST /experiments/{rid}/tasks/{tid}/resolve; POST /experiments/{rid}/tasks/{tid}/judge | Explicit unblinded adjudication of an existing assessment in the UI. Invoking an optional model judge is an API workflow; viewing its recorded assessment is not a fresh invocation. |
 | GET /rubrics; GET /rubrics/{name}/{version}; POST /rubrics/validate; POST /rubrics | List, inspect, validate and save a versioned rubric. Persist accepted versions in local mode. |
 | POST /experiments/{rid}/responses/{tid}/{side}/rubrics/{name}/{version} | Score an existing response using a saved rubric and record the observation. |
 | GET /labs; GET /labs/experimental; GET /labs/{task}/assets/{name} | Read lab instructions, supported experimental tasks and allowlisted original assets. |
-| POST /labs/{task}/grade; POST /labs/{task}/submissions; GET /labs/submissions/{record_id} | Grade a foundational response without saving, or persist an assessment and later retrieve it by ID. |
+| GET /labs/controls | Re-run the installed lab controls and inspect their expected and observed verdicts in Benchmark labs; the public demo reads published control results. |
+| POST /labs/{task}/grade; POST /labs/{task}/submissions; GET /labs/submissions/{record_id} | Browser grading persists a local assessment and returns the saved result. Stateless grading and later retrieval by ID are also available through the API. |
 | GET /regression; POST /decisions | Compare matched task outcomes with specified sides and basis, then record an evidence-backed retain, reject or defer decision. |
 
 ## Reproduce browser verification
@@ -58,3 +59,23 @@ npm run test:e2e
 ```
 
 For an installed desktop Chrome, set `EVALFORGE_CHROME` to its executable path. Set `EVALFORGE_CAPTURE=1` to regenerate the documented screenshots with the same tests. The checked-in captures should only be updated after inspecting their data, identities and rendered layout.
+
+## Results and visual review
+
+18 Playwright checks passed together in 53.5 seconds, using one Chrome worker, no retries and real FastAPI/SQLite. They cover the 13 demo routes with API access denied, real experiment execution, byte-for-byte comparison of a browser download with the canonical API CSV, persisted regression decisions, lab assessment, blind drafts and submission, adjudication, rubric application, auth rejection, credential loss on reload, keyboard navigation and recovery from a failed fixture fetch. These tests do not invoke a paid model, perform a multi-user penetration test or prove screen-reader interoperability.
+
+The gallery contains actual browser captures; the local review uses a disposable reviewer and scripted responses. The [dark overview](../reports/screenshots/v1.1/dark-overview.png) and [light overview](../reports/screenshots/v1.1/light-overview.png) keep chart colors distinct on both surfaces. Bar values can also be read as a table. The [mobile overview](../reports/screenshots/v1.1/mobile-overview.png) wraps the metrics into two columns and replaces the rail with a menu. Long experiment names are shortened in the phone selector, with the selected name still visible in the overview context.
+
+| Screen, 1440 × 960 | What was inspected |
+| --- | --- |
+| [Experiment directory](../reports/screenshots/v1.1/experiment-directory.png) and [detail report](../reports/screenshots/v1.1/experiment-details.png) | Separate selected run, lifecycle, assessment basis, raw metrics and provenance; long structured data scroll inside the disclosure. |
+| [Benchmark explorer](../reports/screenshots/v1.1/benchmark-explorer.png) | Consistent task-card alignment; previews end in an ellipsis and link to the complete contract. |
+| [Model Arena](../reports/screenshots/v1.1/model-arena.png) and [human review](../reports/screenshots/v1.1/human-review.png) | Published replay explicitly identifies canonical sides; the local queue displays Response A and B without those model names. |
+| [Rubric Studio](../reports/screenshots/v1.1/rubric-studio.png) | Scale, anchors, criticality and evidence requirements are separately labeled; the public sandbox explains that it does not persist edits. |
+| [Failure](../reports/screenshots/v1.1/failure-analysis.png) and [regression](../reports/screenshots/v1.1/regression-analysis.png) analysis | Expanded records reveal the actual response or changed criterion and an inspection link; inconclusive tasks are not counted as regressions. |
+
+The browser suite checked desktop (1440 × 960), laptop (1280 × 800), tablet (820 × 1180) and phone (390 × 844). There was no document-level horizontal overflow on the tested routes. The keyboard skip link focused the main landmark; command search selected a route; the chart's alternative table exposed the candidate headers and category rows. In the CSS palette, muted body text against the card background measures 7.48:1 in dark mode and 6.46:1 in light mode. Both bar colors measure at least 4.94:1 against their card backgrounds. These are selected contrast pairs, not a WCAG conformance certification. Safari/VoiceOver, Firefox and real touch devices were not tested.
+
+## Production performance sample
+
+Five cold browser contexts loaded the static production build over uncompressed loopback HTTP in desktop Chrome 157.0.8103.50. The viewport was 1440 × 960, reduced motion on, with no synthetic CPU/network throttling. Elapsed navigation time when Playwright observed the first visible category chart was **1.021–1.239 s, median 1.136 s**. Concurrent test activity and the observation interval influence this timing; it is not LCP or a Lighthouse score. The sum of completed Resource Timing `transferSize` values at that point was **1,132,620 bytes** per load, excluding the navigation document. Each trace showed one run-list read and one development-report read. Review Markdown and the code editor were not downloaded by the overview. Vite reports the on-demand editor JavaScript at about 2.79 MB minified (715 kB gzip), so opening an editor on a slow network is a remaining cost.
