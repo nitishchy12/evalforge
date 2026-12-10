@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "counts": {
+    "development": 20,
+    "heldout": 10
+  },
+  "sha256": {
+    "development": "d1949869288b8f0de3ee413eea0213c78d1c9279d749bb1609b1c1d7b5ef7592",
+    "heldout": "7d6d657843b4e3a4c87823e1ff0c05328b6a7f8ace808baebca43f1e276c574e"
+  }
+}

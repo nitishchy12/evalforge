@@ -1,0 +1,27 @@
+{
+  "page-window": {
+    "reference":"min(limit, max(0, total - start))",
+    "alternative":"max(0, min(total, start + limit) - start)",
+    "baseline":"limit",
+    "mutant-negative-tail":"min(limit, total-start)"
+  },
+  "reservation-race": {
+    "reference":["lock","read","debit_if_fit","unlock"],
+    "alternative":["atomic_debit"],
+    "baseline":["read","debit_if_fit"],
+    "mutant-lock-leak":["lock","atomic_debit"],
+    "mutant-empty-decision":["lock","read","unlock"]
+  },
+  "dispatch-chart":{
+    "reference":{"preferred":"A","leader":"Nacre","margin":4},
+    "alternative":{"margin":4,"preferred":"a","leader":"nacre"},
+    "baseline":{"preferred":"B","leader":"Vale","margin":4},
+    "mutant-margin":{"preferred":"A","leader":"Nacre","margin":9}
+  },
+  "harbor-capacity":{
+    "reference":{"capacity":28,"citations":{"route":"desk-4","license":"permit-7","restriction":"works-8"}},
+    "alternative":{"citations":{"restriction":"works-8","license":"permit-7","route":"desk-4"},"capacity":28},
+    "baseline":{"capacity":36,"citations":{"route":"desk-4","license":"permit-7","restriction":"works-9"}},
+    "mutant-guess":{"capacity":28,"citations":{}}
+  }
+}

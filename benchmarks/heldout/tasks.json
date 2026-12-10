@@ -1,0 +1,653 @@
+[
+  {
+    "id": "math-cutoff",
+    "version": "1.0.0",
+    "category": "mathematics",
+    "family": "discrete-cutoff",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "A sensor runs 17-second cycles. It emits a pulse at second 6 of the first cycle and once every 17 seconds after that. A recorder counts pulses from t=23 seconds inclusive to t=91 seconds exclusive.\n\nHow many pulses does it count? Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+    "requests": [
+      "How many pulses does it count?"
+    ],
+    "constraints": [
+      "Reply with one number. A decimal, scientific notation or a fraction is acceptable."
+    ],
+    "expectations": [
+      "The recorder sees times 23, 40, 57 and 74. Time 91 is excluded."
+    ],
+    "reference": "4",
+    "reference_explanation": "The recorder sees times 23, 40, 57 and 74. Time 91 is excluded.",
+    "alternatives": [
+      "4e0"
+    ],
+    "criteria": [
+      {
+        "id": "value",
+        "description": "How many pulses does it count?",
+        "basis": "How many pulses does it count?",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "numeric",
+          "value": "4",
+          "absolute": "0"
+        },
+        "anchors": {
+          "0": "The response violates this condition. How many pulses does it count?",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "How many pulses does it count?"
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "value",
+        "response": "5",
+        "reason": "Includes the pulse at the exclusive upper limit."
+      }
+    ],
+    "common_mistakes": [
+      "Includes the pulse at the exclusive upper limit."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "math-concentration",
+    "version": "1.0.0",
+    "category": "mathematics",
+    "family": "mass-balance",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "A tank holds 40 kg of solution, 15% salt by mass. Four kg of pure water evaporates. No salt escapes. Then 4 kg of a 25% salt solution is added.\n\nWhat percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5. Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+    "requests": [
+      "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5."
+    ],
+    "constraints": [
+      "Reply with one number. A decimal, scientific notation or a fraction is acceptable."
+    ],
+    "expectations": [
+      "Six kg of salt remains after evaporation. The addition brings the salt mass to seven kg and the total mass to forty kg."
+    ],
+    "reference": "17.5",
+    "reference_explanation": "Six kg of salt remains after evaporation. The addition brings the salt mass to seven kg and the total mass to forty kg.",
+    "alternatives": [
+      "35/2"
+    ],
+    "criteria": [
+      {
+        "id": "value",
+        "description": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+        "basis": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "numeric",
+          "value": "17.5",
+          "absolute": "0"
+        },
+        "anchors": {
+          "0": "The response violates this condition. What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "value",
+        "response": "0.175",
+        "reason": "Reports a fraction when the requested unit is percent."
+      }
+    ],
+    "common_mistakes": [
+      "Reports a fraction when the requested unit is percent."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "software-admit",
+    "version": "1.0.0",
+    "category": "software_engineering",
+    "family": "input-contract",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "An importer accepts JSON numbers representing integers from 1 through 4. Booleans, strings and null are invalid. A decimal spelling such as 2.0 represents an integer. Sample inputs by index starting at zero: [true,1,\"3\",2.0,4.5,null,4].\n\nGive the zero-based indices of accepted inputs as an ascending JSON array. Return the array alone.",
+    "requests": [
+      "Give the zero-based indices of accepted inputs as an ascending JSON array."
+    ],
+    "constraints": [
+      "Return the array alone."
+    ],
+    "expectations": [
+      "The values 1, 2.0 and 4 satisfy both the type and range checks. True is a distinct JSON type."
+    ],
+    "reference": "[1,3,6]",
+    "reference_explanation": "The values 1, 2.0 and 4 satisfy both the type and range checks. True is a distinct JSON type.",
+    "alternatives": [
+      "[\n  1,\n  3,\n  6\n]"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+        "basis": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            [
+              1,
+              3,
+              6
+            ]
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Give the zero-based indices of accepted inputs as an ascending JSON array.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Give the zero-based indices of accepted inputs as an ascending JSON array."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "[0,1,3,6]",
+        "reason": "Confuses a boolean with an integer."
+      }
+    ],
+    "common_mistakes": [
+      "Confuses a boolean with an integer."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "software-buffer",
+    "version": "1.0.0",
+    "category": "software_engineering",
+    "family": "aliasing-debug",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "A list named buf initially holds [2]. saved is assigned the same list object as buf. The program appends 5 to buf, then rebinds buf to a new list containing two copies of the old contents in order. Finally it removes the first element of saved.\n\nGive both final lists in a JSON object with fields saved and buf. Return only a JSON object with exactly those two fields. Preserve list element order. Object key order and whitespace are free.",
+    "requests": [
+      "Give both final lists in a JSON object with fields saved and buf."
+    ],
+    "constraints": [
+      "Return only a JSON object with exactly those two fields. Preserve list element order. Object key order and whitespace are free."
+    ],
+    "expectations": [
+      "Both names see the append. Rebinding gives buf its own list. Removing the first element only affects saved."
+    ],
+    "reference": "{\"saved\":[5],\"buf\":[2,5,2,5]}",
+    "reference_explanation": "Both names see the append. Rebinding gives buf its own list. Removing the first element only affects saved.",
+    "alternatives": [
+      "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Give both final lists in a JSON object with fields saved and buf.",
+        "basis": "Give both final lists in a JSON object with fields saved and buf.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            {
+              "saved": [
+                5
+              ],
+              "buf": [
+                2,
+                5,
+                2,
+                5
+              ]
+            }
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Give both final lists in a JSON object with fields saved and buf.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Give both final lists in a JSON object with fields saved and buf."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "{\"saved\":[5],\"buf\":[5,2,5]}",
+        "reason": "Continues to treat the new buffer as an alias."
+      }
+    ],
+    "common_mistakes": [
+      "Continues to treat the new buffer as an alias."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "instruction-index",
+    "version": "1.0.0",
+    "category": "instruction_following",
+    "family": "ordered-transform",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "The agenda in source order is \"Open kiln\", \"Seal oven\", \"Open vent\", \"Log heat\". Keep only entries whose first word is Open. Reverse the order of the kept entries. Preserve spelling, spaces and capitalization inside each title.\n\nReturn the result as a JSON array of title strings. Return the array alone.",
+    "requests": [
+      "Return the result as a JSON array of title strings."
+    ],
+    "constraints": [
+      "Return the array alone."
+    ],
+    "expectations": [
+      "Filtering gives kiln then vent. Reversal places vent before kiln."
+    ],
+    "reference": "[\"Open vent\",\"Open kiln\"]",
+    "reference_explanation": "Filtering gives kiln then vent. Reversal places vent before kiln.",
+    "alternatives": [
+      "[\n  \"Open vent\",\n  \"Open kiln\"\n]"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Return the result as a JSON array of title strings.",
+        "basis": "Return the result as a JSON array of title strings.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            [
+              "Open vent",
+              "Open kiln"
+            ]
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Return the result as a JSON array of title strings.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Return the result as a JSON array of title strings."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "[\"Open kiln\",\"Open vent\"]",
+        "reason": "Filters but leaves the source order intact."
+      }
+    ],
+    "common_mistakes": [
+      "Filters but leaves the source order intact."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "instruction-handoff",
+    "version": "1.0.0",
+    "category": "instruction_following",
+    "family": "conditional-rewrite",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "Handoff note: The shift lead should reset Gauge 4 only if the technician confirms the line is empty.\n\nRewrite the note for a shift lead without changing who acts or the prerequisite. Include the literal strings \"Shift lead\" and \"Gauge 4\" with exactly that case.",
+    "requests": [
+      "Rewrite the note for a shift lead without changing who acts or the prerequisite."
+    ],
+    "constraints": [
+      "Include the literal strings \"Shift lead\" and \"Gauge 4\" with exactly that case."
+    ],
+    "expectations": [
+      "A technician confirms emptiness. The lead may reset only after that confirmation."
+    ],
+    "reference": "Shift lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+    "reference_explanation": "A technician confirms emptiness. The lead may reset only after that confirmation.",
+    "alternatives": [
+      "Gauge 4 may be reset by the Shift lead only once the technician verifies that the line is empty."
+    ],
+    "criteria": [
+      {
+        "id": "labels",
+        "description": "Includes both case-sensitive labels.",
+        "basis": "Include the literal strings \"Shift lead\" and \"Gauge 4\" with exactly that case.",
+        "weight": 0.5,
+        "critical": false,
+        "kind": "objective",
+        "check": {
+          "kind": "required",
+          "terms": [
+            "Shift lead",
+            "Gauge 4"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Includes both case-sensitive labels.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Includes both case-sensitive labels."
+        }
+      },
+      {
+        "id": "roles",
+        "description": "Preserves the confirmation prerequisite and both responsible roles.",
+        "basis": "Rewrite the note for a shift lead without changing who acts or the prerequisite.",
+        "weight": 0.5,
+        "critical": true,
+        "kind": "semantic",
+        "anchors": {
+          "0": "Permits resetting before confirmation or reverses the roles.",
+          "1": "Identifies the right actors but leaves the confirmation or emptiness condition unclear.",
+          "2": "The technician confirms an empty line before the lead resets the gauge."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "labels",
+        "response": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+        "reason": "Changes the specified capitalization."
+      },
+      {
+        "target": "roles",
+        "response": "Shift lead, reset Gauge 4 before the technician checks whether the line is empty.",
+        "reason": "Retains both labels while reversing the prerequisite."
+      }
+    ],
+    "common_mistakes": [
+      "Changes the specified capitalization.",
+      "Retains both labels while reversing the prerequisite."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "logic-vote",
+    "version": "1.0.0",
+    "category": "logic",
+    "family": "exclusive-disjunction",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "A three-lamp panel has exactly one lit lamp out of sand, moss and ink. A mirror shows the sand lamp is dark. A witness reports that the ink lamp is lit if the moss lamp is dark. The witness is truthful.\n\nWhich lamp must be lit, answering sand, moss, ink or undetermined? Write only the selected label. Case and surrounding whitespace are free.",
+    "requests": [
+      "Which lamp must be lit, answering sand, moss, ink or undetermined?"
+    ],
+    "constraints": [
+      "Write only the selected label. Case and surrounding whitespace are free."
+    ],
+    "expectations": [
+      "If moss is lit the implication is vacuously true. If ink is lit and moss is dark, it is true as well. Both states obey exclusivity."
+    ],
+    "reference": "undetermined",
+    "reference_explanation": "If moss is lit the implication is vacuously true. If ink is lit and moss is dark, it is true as well. Both states obey exclusivity.",
+    "alternatives": [
+      "UNDETERMINED"
+    ],
+    "criteria": [
+      {
+        "id": "decision",
+        "description": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+        "basis": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "normalized",
+          "accepted": [
+            "undetermined"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Which lamp must be lit, answering sand, moss, ink or undetermined?",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Which lamp must be lit, answering sand, moss, ink or undetermined?"
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "decision",
+        "response": "ink",
+        "reason": "Assumes the antecedent of the witness statement is known."
+      }
+    ],
+    "common_mistakes": [
+      "Assumes the antecedent of the witness statement is known."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "logic-audit",
+    "version": "1.0.0",
+    "category": "logic",
+    "family": "receipt-witness",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "Four seal claims list a batch, a clerk and a time: C1 (K, Ada, 5), C2 (K, Ben, 7), C3 (J, Ada, 7), C4 (J, Cy, 4). A claim is supported if at least one receipt for the same batch came strictly earlier from a different clerk. Receipts: (K, Ada, 4), (K, Cy, 5), (J, Cy, 3). No other receipts exist.\n\nWhich claims lack support? Give their IDs in ascending order as a JSON array. Return the array alone and preserve ID capitalization.",
+    "requests": [
+      "Which claims lack support? Give their IDs in ascending order as a JSON array."
+    ],
+    "constraints": [
+      "Return the array alone and preserve ID capitalization."
+    ],
+    "expectations": [
+      "C1 has one earlier receipt but from Ada herself. The receipt from Cy is simultaneous. C2 has a different earlier clerk. C3 has an earlier receipt from Cy. C4 has only its own clerk as witness."
+    ],
+    "reference": "[\"C1\",\"C4\"]",
+    "reference_explanation": "C1 has one earlier receipt but from Ada herself. The receipt from Cy is simultaneous. C2 has a different earlier clerk. C3 has an earlier receipt from Cy. C4 has only its own clerk as witness.",
+    "alternatives": [
+      "[\n  \"C1\",\n  \"C4\"\n]"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+        "basis": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            [
+              "C1",
+              "C4"
+            ]
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Which claims lack support? Give their IDs in ascending order as a JSON array.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Which claims lack support? Give their IDs in ascending order as a JSON array."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "[\"C4\"]",
+        "reason": "Accepts a simultaneous receipt as an earlier witness."
+      }
+    ],
+    "common_mistakes": [
+      "Accepts a simultaneous receipt as an earlier witness."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "evidence-limits",
+    "version": "1.0.0",
+    "category": "evidence_analysis",
+    "family": "partial-identification",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "Twelve signed surveys each record yes or no. Four accessible surveys say yes and three say no. The remaining five signed surveys are unreadable. Count every signed survey exactly once.\n\nGive the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values. Return only a JSON object with exactly the fields low and high. Object key order and whitespace are free.",
+    "requests": [
+      "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values."
+    ],
+    "constraints": [
+      "Return only a JSON object with exactly the fields low and high. Object key order and whitespace are free."
+    ],
+    "expectations": [
+      "Assign all five unreadable answers no for the lower bound, or all five yes for the upper bound."
+    ],
+    "reference": "{\"low\":4,\"high\":9}",
+    "reference_explanation": "Assign all five unreadable answers no for the lower bound, or all five yes for the upper bound.",
+    "alternatives": [
+      "{\n  \"high\": 9,\n  \"low\": 4\n}"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+        "basis": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            {
+              "low": 4,
+              "high": 9
+            }
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "{\"low\":4,\"high\":12}",
+        "reason": "Ignores the three confirmed no answers when forming the upper bound."
+      }
+    ],
+    "common_mistakes": [
+      "Ignores the three confirmed no answers when forming the upper bound."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "evidence-beams",
+    "version": "1.0.0",
+    "category": "evidence_analysis",
+    "family": "sampling-frame",
+    "split": "heldout",
+    "difficulty": "intermediate",
+    "prompt": "Inspection sampled six beams, all in the north wing. Every sampled beam passed a visual crack check. The district contains three wings. Proposed conclusions: sample = no visible crack in the six sampled beams; district = all district beams are crack-free.\n\nState which proposed conclusion the supplied records directly support and explain how the records limit its scope. Return a JSON object with exactly two string fields. In the field \"label\", write \"sample\" or \"district\". Put your explanation in the field \"reason\".",
+    "requests": [
+      "State which proposed conclusion the supplied records directly support and explain how the records limit its scope."
+    ],
+    "constraints": [
+      "Return a JSON object with exactly two string fields. In the field \"label\", write \"sample\" or \"district\". Put your explanation in the field \"reason\"."
+    ],
+    "expectations": [
+      "Every recorded check concerns a sampled north-wing beam. No observations cover uninspected beams or hidden cracks."
+    ],
+    "reference": "{\"label\":\"sample\",\"reason\":\"No cracks were observed in the six checked north-wing beams. The records give no results for other beams or wings.\"}",
+    "reference_explanation": "Every recorded check concerns a sampled north-wing beam. No observations cover uninspected beams or hidden cracks.",
+    "alternatives": [
+      "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}"
+    ],
+    "criteria": [
+      {
+        "id": "record",
+        "description": "Supplies only the two requested string fields.",
+        "basis": "Return a JSON object with exactly two string fields. In the field \"label\", write \"sample\" or \"district\". Put your explanation in the field \"reason\".",
+        "weight": 0.3333333333333333,
+        "critical": false,
+        "kind": "objective",
+        "check": {
+          "kind": "json_schema",
+          "fields": {
+            "label": "string",
+            "reason": "string"
+          }
+        },
+        "anchors": {
+          "0": "The response violates this condition. Supplies only the two requested string fields.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Supplies only the two requested string fields."
+        }
+      },
+      {
+        "id": "conclusion",
+        "description": "Selects the claim established by the records.",
+        "basis": "State which proposed conclusion the supplied records directly support and explain how the records limit its scope.",
+        "weight": 0.3333333333333333,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "field": "label",
+          "accepted": [
+            "sample"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Selects the claim established by the records.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Selects the claim established by the records."
+        }
+      },
+      {
+        "id": "scope",
+        "description": "Connects the scope of the claim to the coverage of the inspections.",
+        "basis": "State which proposed conclusion the supplied records directly support and explain how the records limit its scope.",
+        "weight": 0.3333333333333333,
+        "critical": true,
+        "kind": "semantic",
+        "anchors": {
+          "0": "Says the sample covered all wings or establishes district-wide safety.",
+          "1": "Mentions a small sample without naming the coverage gap.",
+          "2": "Explains that the visual checks cover the sampled north-wing beams and leave other beams or wings unobserved."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "conclusion",
+        "response": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+        "reason": "Generalizes beyond every inspected beam."
+      },
+      {
+        "target": "scope",
+        "response": "{\"label\":\"sample\",\"reason\":\"The six checks covered every beam across all three wings.\"}",
+        "reason": "Uses the supported label but invents district-wide coverage."
+      }
+    ],
+    "common_mistakes": [
+      "Generalizes beyond every inspected beam.",
+      "Uses the supported label but invents district-wide coverage."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  }
+]

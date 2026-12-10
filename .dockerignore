@@ -1,0 +1,17 @@
+*
+!Dockerfile
+!app/
+!app/*.py
+!evalforge/
+!evalforge/*.py
+!benchmarks/
+!benchmarks/**
+!dashboard/
+!dashboard/*.py
+!.streamlit/
+!.streamlit/config.toml
+!docs/
+!docs/*.md
+!pyproject.toml
+!uv.lock
+**/__pycache__

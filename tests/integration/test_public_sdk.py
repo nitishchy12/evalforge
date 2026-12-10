@@ -1,0 +1,37 @@
+from fastapi.testclient import TestClient
+
+from app.api import make_app
+from evalforge import (
+    Config,
+    EvaluatorRegistry,
+    create,
+    database,
+    execute,
+    export,
+    load_tasks,
+    report,
+)
+
+
+def test_public_sdk_round_trip(tmp_path):
+    engine = database(f"sqlite:///{tmp_path}/sdk.db")
+    try:
+        task = next(t for t in load_tasks() if t.split == "development")
+        run = create(engine, Config(task_ids=[task.id]))
+        execute(engine, run)
+        evidence = report(engine, run)
+        document, mime = export(evidence, "html")
+        assert mime == "text/html" and run in document and len(evidence["rows"]) == 2
+        registry = EvaluatorRegistry[bool]()
+        registry.register("answer", lambda text: text.strip() == "7")
+        assert registry.grade("answer", "7 ") and not registry.grade("answer", "0")
+        token = "T" * 40
+        with TestClient(make_app(engine, access_token=token)) as client:
+            assert client.get("/labs").status_code == 401
+            headers = {"Authorization": "Bearer " + token}
+            catalog = client.get("/labs", headers=headers).json()
+            assert len(catalog) >= 4
+            result = client.post("/labs/page-window/grade", headers=headers, json={"response": "0"})
+            assert result.status_code == 200 and result.json()["passed"] is False
+    finally:
+        engine.dispose()

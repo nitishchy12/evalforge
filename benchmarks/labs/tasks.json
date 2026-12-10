@@ -1,0 +1,18 @@
+[
+  {
+    "id":"page-window","domain":"coding","assets":[],
+    "prompt":"Repair the page-length function. Return a JSON string containing a single Python-style integer expression for the number of rows in a page. total, start and limit are integers from 0 through 12 inclusive. start is a zero-based row offset. Rows outside the collection cannot be returned. Use only these variable names, integer literals 0..12, parentheses, binary + and -, and two-argument min or max. Expression limit: 200 characters and 32 AST nodes. The starter expression is limit."
+  },
+  {
+    "id":"reservation-race","domain":"expert-engineering","assets":[],
+    "prompt":"Repair a shared-capacity reservation protocol. Two requests of 1 or 2 units compete for a capacity of 0..3. Each runs your same sequence under arbitrary interleaving. Submit a JSON array of 1..6 operations. read snapshots capacity. debit_if_fit uses the snapshot, records success and writes snapshot minus demand if it fits, or rejects without writing otherwise. atomic_debit is a single indivisible read/conditional-debit/decision on current capacity. lock waits for the shared mutex; unlock releases it. A client must decide exactly once, release its lock, finish without deadlock, and produce a final state and outcomes equivalent to a serial execution. The starter is [\"read\",\"debit_if_fit\"]."
+  },
+  {
+    "id":"dispatch-chart","domain":"multimodal","assets":["dispatch.svg"],
+    "prompt":"Inspect the dispatch board. Compare the claim A, 'Nacre had the most crates and exceeded Vale by four', with B, 'Vale had the most crates and exceeded Nacre by four'. Return a JSON object with preferred (A or B), leader (depot name), and margin (integer count over runner-up). Use exactly these fields. Depot and preference labels are case-insensitive."
+  },
+  {
+    "id":"harbor-capacity","domain":"deep-research","assets":["bulletins.json"],
+    "prompt":"As of March 10, 2030, how many crates can route Wren accept per tide window? Use the enclosed numbered bulletins. Apply the licensed limit and any effective official works order. Return a JSON object with capacity (integer) and citations (object with route, license, restriction fields each containing the ID of the supporting bulletin). Use exactly these fields. A capacity guess alone receives answer credit only."
+  }
+]

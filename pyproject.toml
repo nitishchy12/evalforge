@@ -1,0 +1,45 @@
+[project]
+name = "evalforge"
+version = "1.0.0"
+description = "Reproducible, evidence-based response evaluation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "sqlalchemy>=2.0,<2.1",
+  "psycopg[binary]>=3.2,<4", "pydantic>=2.11,<3", "httpx>=0.28,<0.29",
+  "jsonschema>=4.23,<5", "numpy>=2.2,<3", "scipy>=1.15,<2", "pandas>=2.2,<3",
+  "streamlit>=1.49,<2", "plotly>=6,<7"
+]
+[dependency-groups]
+dev = [
+ "pytest>=8,<10", "pytest-cov>=6,<8", "hypothesis>=6,<7",
+ "ruff>=0.11,<1", "mypy>=1.15,<2", "playwright>=1.51,<2",
+ "types-jsonschema>=4"
+]
+docs = ["mkdocs==1.6.1"]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+evalforge = "app.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app", "evalforge"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"benchmarks" = "benchmarks"
+"uv.lock" = "evalforge/resolution.lock"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true
+[tool.coverage.run]
+relative_files = true
+source = ["app"]

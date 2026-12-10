@@ -1,0 +1,7 @@
+[
+  {"id":"desk-4","issued":"2030-03-01","issuer":"Quay dispatch desk","text":"Route Wren uses berth Pine-2. The adjacent Pine-1 berth handles route Ibis."},
+  {"id":"permit-7","issued":"2030-03-04","issuer":"Harbor licensing office","text":"From March 5, licensed capacity at Pine-2 is 36 crates per tide window. Pine-1 is licensed for 42."},
+  {"id":"works-8","issued":"2030-03-06","issuer":"Harbor works office","text":"Safety order: Pine-2 temporarily loses 8 licensed crate slots per tide window from March 8 through March 12 inclusive."},
+  {"id":"press-3","issued":"2030-03-07","issuer":"Island Gazette","text":"A preliminary estimate from a shopkeeper puts Wren capacity at 33 crates."},
+  {"id":"works-9","issued":"2030-03-13","issuer":"Harbor works office","text":"Effective immediately all restricted slots at Pine-2 return to service."}
+]

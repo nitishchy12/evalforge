@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240" role="img" aria-labelledby="title desc">
+  <title id="title">Dispatch board · Tuesday</title>
+  <desc id="desc">Horizontal bars give sealed crates at each depot. Larch 18, Nacre 27, Vale 23.</desc>
+  <rect width="480" height="240" fill="#fff"/>
+  <g font-family="sans-serif" fill="#102c39">
+    <text x="24" y="35" font-size="21">Sealed crates by depot</text>
+    <text x="24" y="75">Larch</text><rect x="120" y="55" width="180" height="26" fill="#377880"/><text x="308" y="75">18</text>
+    <text x="24" y="135">Nacre</text><rect x="120" y="115" width="270" height="26" fill="#377880"/><text x="398" y="135">27</text>
+    <text x="24" y="195">Vale</text><rect x="120" y="175" width="230" height="26" fill="#377880"/><text x="358" y="195">23</text>
+    <text x="24" y="229" font-size="13">Tuesday · sealed crates only</text>
+  </g>
+</svg>

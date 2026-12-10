@@ -1,0 +1,1317 @@
+[
+  {
+    "id": "math-crate",
+    "version": "1.0.0",
+    "category": "mathematics",
+    "family": "crate-reserve",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A depot opens 13 crates of 18 seals. It discards 6 damaged seals, reserves one quarter of the usable seals for repairs, then packs the rest in bags of 8. Only full bags ship.\n\nHow many full bags ship? Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+    "requests": [
+      "How many full bags ship?"
+    ],
+    "constraints": [
+      "Reply with one number. A decimal, scientific notation or a fraction is acceptable."
+    ],
+    "expectations": [
+      "There are 228 usable seals and 171 available for shipping. Twenty-one bags consume 168 seals."
+    ],
+    "reference": "21",
+    "reference_explanation": "There are 228 usable seals and 171 available for shipping. Twenty-one bags consume 168 seals.",
+    "alternatives": [
+      "42/2"
+    ],
+    "criteria": [
+      {
+        "id": "value",
+        "description": "How many full bags ship?",
+        "basis": "How many full bags ship?",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "numeric",
+          "value": "21",
+          "absolute": "0"
+        },
+        "anchors": {
+          "0": "The response violates this condition. How many full bags ship?",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "How many full bags ship?"
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "value",
+        "response": "22",
+        "reason": "Rounds a partial bag up to a shippable bag."
+      }
+    ],
+    "common_mistakes": [
+      "Rounds a partial bag up to a shippable bag."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "math-draw",
+    "version": "1.0.0",
+    "category": "mathematics",
+    "family": "conditional-draw",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A pouch contains three copper and two tin discs. Two distinct discs are drawn uniformly without replacement. You learn that at least one is tin.\n\nWhat is the conditional probability that both are tin? Reply with one number. A decimal, scientific notation or a fraction is acceptable. Absolute error up to 0.000001 is acceptable.",
+    "requests": [
+      "What is the conditional probability that both are tin?"
+    ],
+    "constraints": [
+      "Reply with one number. A decimal, scientific notation or a fraction is acceptable. Absolute error up to 0.000001 is acceptable."
+    ],
+    "expectations": [
+      "Of ten unordered pairs, three are copper pairs. One of the seven remaining pairs contains both tin discs."
+    ],
+    "reference": "1/7",
+    "reference_explanation": "Of ten unordered pairs, three are copper pairs. One of the seven remaining pairs contains both tin discs.",
+    "alternatives": [
+      "2/14",
+      "0.142857"
+    ],
+    "criteria": [
+      {
+        "id": "value",
+        "description": "What is the conditional probability that both are tin?",
+        "basis": "What is the conditional probability that both are tin?",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "numeric",
+          "value": "1/7",
+          "absolute": "0.000001"
+        },
+        "anchors": {
+          "0": "The response violates this condition. What is the conditional probability that both are tin?",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "What is the conditional probability that both are tin?"
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "value",
+        "response": "1/10",
+        "reason": "Uses the unconditional sample space."
+      },
+      {
+        "target": "value",
+        "response": "0.142856",
+        "reason": "Rounds too coarsely for the requested tolerance."
+      }
+    ],
+    "common_mistakes": [
+      "Uses the unconditional sample space."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "math-meter",
+    "version": "1.0.0",
+    "category": "mathematics",
+    "family": "two-tier-inverse",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A kiln bill is 17 credits plus 4 credits per hour for the first 6 hours and 7 credits per hour thereafter. The bill was 83 credits.\n\nHow many hours was the kiln billed for? Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+    "requests": [
+      "How many hours was the kiln billed for?"
+    ],
+    "constraints": [
+      "Reply with one number. A decimal, scientific notation or a fraction is acceptable."
+    ],
+    "expectations": [
+      "The first six hours and the fixed charge cost 41. The remaining 42 credits buy six further hours."
+    ],
+    "reference": "12",
+    "reference_explanation": "The first six hours and the fixed charge cost 41. The remaining 42 credits buy six further hours.",
+    "alternatives": [
+      "12.0"
+    ],
+    "criteria": [
+      {
+        "id": "value",
+        "description": "How many hours was the kiln billed for?",
+        "basis": "How many hours was the kiln billed for?",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "numeric",
+          "value": "12",
+          "absolute": "0"
+        },
+        "anchors": {
+          "0": "The response violates this condition. How many hours was the kiln billed for?",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "How many hours was the kiln billed for?"
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "value",
+        "response": "9.42857",
+        "reason": "Applies the high rate to every hour."
+      }
+    ],
+    "common_mistakes": [
+      "Applies the high rate to every hour."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "math-layout",
+    "version": "1.0.0",
+    "category": "mathematics",
+    "family": "integer-lattice",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A cabinet takes wide trays of width 7 and narrow trays of width 4. A row must occupy exactly 60 width units, contain both kinds, and have at least as many wide trays as narrow trays.\n\nHow many wide trays go in the row? Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+    "requests": [
+      "How many wide trays go in the row?"
+    ],
+    "constraints": [
+      "Reply with one number. A decimal, scientific notation or a fraction is acceptable."
+    ],
+    "expectations": [
+      "The width equation forces the positive wide count to be a multiple of four. Four wide trays require eight narrow trays, while eight wide trays require one narrow tray."
+    ],
+    "reference": "8",
+    "reference_explanation": "The width equation forces the positive wide count to be a multiple of four. Four wide trays require eight narrow trays, while eight wide trays require one narrow tray.",
+    "alternatives": [
+      "16/2"
+    ],
+    "criteria": [
+      {
+        "id": "value",
+        "description": "How many wide trays go in the row?",
+        "basis": "How many wide trays go in the row?",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "numeric",
+          "value": "8",
+          "absolute": "0"
+        },
+        "anchors": {
+          "0": "The response violates this condition. How many wide trays go in the row?",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "How many wide trays go in the row?"
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "value",
+        "response": "4",
+        "reason": "Satisfies the width equation but ignores the count constraint."
+      }
+    ],
+    "common_mistakes": [
+      "Satisfies the width equation but ignores the count constraint."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "software-standby",
+    "version": "1.0.0",
+    "category": "software_engineering",
+    "family": "bounded-rule",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A controller accepts an integer load x from 0 through 6 inclusive. A rack needs three tiles in total. Each unit of load supplies one tile. The standby count is the unfilled requirement, floored at zero.\n\nWrite the rule for the number of standby tiles on every allowed input. Return only a JSON expression. Leaves are \"x\" or JSON integers from -16 through 16. A node is [\"add\",a,b], [\"sub\",a,b], [\"min\",a,b] or [\"max\",a,b]. Use at most 30 nodes including leaves and at most 8 node levels including the root.",
+    "requests": [
+      "Write the rule for the number of standby tiles on every allowed input."
+    ],
+    "constraints": [
+      "Return only a JSON expression. Leaves are \"x\" or JSON integers from -16 through 16. A node is [\"add\",a,b], [\"sub\",a,b], [\"min\",a,b] or [\"max\",a,b]. Use at most 30 nodes including leaves and at most 8 node levels including the root."
+    ],
+    "expectations": [
+      "Standby is three at zero load, decreases by one up to load three, and stays zero thereafter. Test the complete seven-input domain."
+    ],
+    "reference": "[\"max\",[\"sub\",3,\"x\"],0]",
+    "reference_explanation": "Standby is three at zero load, decreases by one up to load three, and stays zero thereafter. Test the complete seven-input domain.",
+    "alternatives": [
+      "[\"sub\",3,[\"min\",3,\"x\"]]"
+    ],
+    "criteria": [
+      {
+        "id": "behavior",
+        "description": "Computes the required count across all seven inputs.",
+        "basis": "Write the rule for the number of standby tiles on every allowed input.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "program",
+          "cases": {
+            "0": 3,
+            "1": 2,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "anchors": {
+          "0": "The response violates this condition. Computes the required count across all seven inputs.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Computes the required count across all seven inputs."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "behavior",
+        "response": "3",
+        "reason": "Always returns the correct value for the first input."
+      },
+      {
+        "target": "behavior",
+        "response": "[\"sub\",3,\"x\"]",
+        "reason": "Returns a negative count above capacity."
+      }
+    ],
+    "common_mistakes": [
+      "Always returns the correct value for the first input.",
+      "Returns a negative count above capacity."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "software-page",
+    "version": "1.0.0",
+    "category": "software_engineering",
+    "family": "composite-cursor",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A log is sorted by (minute, id) ascending. Its rows are (8,a), (8,c), (8,d), (9,a), (9,b). The last cursor is (8,c). Pagination resumes strictly after the full cursor.\n\nReturn the next two rows as a JSON array of [minute,id] pairs in delivery order. Return the array alone.",
+    "requests": [
+      "Return the next two rows as a JSON array of [minute,id] pairs in delivery order."
+    ],
+    "constraints": [
+      "Return the array alone."
+    ],
+    "expectations": [
+      "The remaining row in minute 8 comes before the first row in minute 9."
+    ],
+    "reference": "[[8,\"d\"],[9,\"a\"]]",
+    "reference_explanation": "The remaining row in minute 8 comes before the first row in minute 9.",
+    "alternatives": [
+      "[\n  [\n    8,\n    \"d\"\n  ],\n  [\n    9,\n    \"a\"\n  ]\n]"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Return the next two rows as a JSON array of [minute,id] pairs in delivery order.",
+        "basis": "Return the next two rows as a JSON array of [minute,id] pairs in delivery order.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            [
+              [
+                8,
+                "d"
+              ],
+              [
+                9,
+                "a"
+              ]
+            ]
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Return the next two rows as a JSON array of [minute,id] pairs in delivery order.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Return the next two rows as a JSON array of [minute,id] pairs in delivery order."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "[[9,\"a\"],[9,\"b\"]]",
+        "reason": "Advances past an entire minute instead of the composite cursor."
+      }
+    ],
+    "common_mistakes": [
+      "Advances past an entire minute instead of the composite cursor."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "software-race",
+    "version": "1.0.0",
+    "category": "software_engineering",
+    "family": "load-store-interleaving",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A shared register starts at 2. Worker P reads once, then writes its read value plus 3. Worker Q reads once, then writes its read value times 2. Each individual read or write is atomic. Operations from different workers may be interleaved. Both workers finish.\n\nReturn all reachable final register values as an ascending JSON array of distinct integers. Return the array alone.",
+    "requests": [
+      "Return all reachable final register values as an ascending JSON array of distinct integers."
+    ],
+    "constraints": [
+      "Return the array alone."
+    ],
+    "expectations": [
+      "Serial P then Q gives 10, serial Q then P gives 7. If both read 2, the last write leaves either 4 or 5."
+    ],
+    "reference": "[4,5,7,10]",
+    "reference_explanation": "Serial P then Q gives 10, serial Q then P gives 7. If both read 2, the last write leaves either 4 or 5.",
+    "alternatives": [
+      "[\n  4,\n  5,\n  7,\n  10\n]"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Return all reachable final register values as an ascending JSON array of distinct integers.",
+        "basis": "Return all reachable final register values as an ascending JSON array of distinct integers.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            [
+              4,
+              5,
+              7,
+              10
+            ]
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Return all reachable final register values as an ascending JSON array of distinct integers.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Return all reachable final register values as an ascending JSON array of distinct integers."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "[7,10]",
+        "reason": "Considers only serial executions."
+      }
+    ],
+    "common_mistakes": [
+      "Considers only serial executions."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "software-ledger",
+    "version": "1.0.0",
+    "category": "software_engineering",
+    "family": "idempotency-domain",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A ledger starts empty. A credit is applied once per distinct (account,event ID) pair. Identical retries are ignored. Deliveries in order: (oak,7,+4), (ash,7,+6), (oak,7,+4), (oak,8,+1).\n\nGive both final balances as a JSON object with integer fields oak and ash. Return only a JSON object with exactly those two fields. Object key order and whitespace are free.",
+    "requests": [
+      "Give both final balances as a JSON object with integer fields oak and ash."
+    ],
+    "constraints": [
+      "Return only a JSON object with exactly those two fields. Object key order and whitespace are free."
+    ],
+    "expectations": [
+      "The shared event ID belongs to different accounts. The second oak event 7 is a retry. Oak receives 4 and 1, and ash receives 6."
+    ],
+    "reference": "{\"oak\":5,\"ash\":6}",
+    "reference_explanation": "The shared event ID belongs to different accounts. The second oak event 7 is a retry. Oak receives 4 and 1, and ash receives 6.",
+    "alternatives": [
+      "{\n  \"ash\": 6,\n  \"oak\": 5\n}"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Give both final balances as a JSON object with integer fields oak and ash.",
+        "basis": "Give both final balances as a JSON object with integer fields oak and ash.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            {
+              "oak": 5,
+              "ash": 6
+            }
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Give both final balances as a JSON object with integer fields oak and ash.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Give both final balances as a JSON object with integer fields oak and ash."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "{\"oak\":5,\"ash\":0}",
+        "reason": "Deduplicates solely by event ID."
+      }
+    ],
+    "common_mistakes": [
+      "Deduplicates solely by event ID."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "instruction-racks",
+    "version": "1.0.0",
+    "category": "instruction_following",
+    "family": "exact-delimiters",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "Inventory lists code, stock and reorder point: M2 4 5; C7 2 2; R9 1 3; A1 0 1.\n\nList the rack codes with stock below its own reorder point, in ascending code order. Use one line with the same separator throughout, either slash or vertical bar. Include no spaces, leading or trailing characters, or line ending.",
+    "requests": [
+      "List the rack codes with stock below its own reorder point, in ascending code order."
+    ],
+    "constraints": [
+      "Use one line with the same separator throughout, either slash or vertical bar. Include no spaces, leading or trailing characters, or line ending."
+    ],
+    "expectations": [
+      "A1, M2 and R9 are below their thresholds. C7 is exactly at its threshold."
+    ],
+    "reference": "A1/M2/R9",
+    "reference_explanation": "A1, M2 and R9 are below their thresholds. C7 is exactly at its threshold.",
+    "alternatives": [
+      "A1|M2|R9"
+    ],
+    "criteria": [
+      {
+        "id": "line",
+        "description": "Contains precisely the qualifying codes in the requested single-line format.",
+        "basis": "List the rack codes with stock below its own reorder point, in ascending code order.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "exact",
+          "accepted": [
+            "A1/M2/R9",
+            "A1|M2|R9"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Contains precisely the qualifying codes in the requested single-line format.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Contains precisely the qualifying codes in the requested single-line format."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "line",
+        "response": "A1/C7/M2/R9",
+        "reason": "Includes C7 at equality."
+      }
+    ],
+    "common_mistakes": [
+      "Includes C7 at equality."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "instruction-door",
+    "version": "1.0.0",
+    "category": "instruction_following",
+    "family": "word-budget",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "Original note: Visitor entry is allowed only after noon. The west door is the only visitor entrance.\n\nRewrite the note to a visitor while preserving where and when entry is allowed. Use exactly eight whitespace-separated words.",
+    "requests": [
+      "Rewrite the note to a visitor while preserving where and when entry is allowed."
+    ],
+    "constraints": [
+      "Use exactly eight whitespace-separated words."
+    ],
+    "expectations": [
+      "Visitor access requires both the west door and a time later than noon. Any wording that communicates both conditions is acceptable."
+    ],
+    "reference": "Visitors: west door only, and only after noon.",
+    "reference_explanation": "Visitor access requires both the west door and a time later than noon. Any wording that communicates both conditions is acceptable.",
+    "alternatives": [
+      "Visitors: after noon, enter via west door only."
+    ],
+    "criteria": [
+      {
+        "id": "count",
+        "description": "Uses exactly eight whitespace-separated words.",
+        "basis": "Use exactly eight whitespace-separated words.",
+        "weight": 0.5,
+        "critical": false,
+        "kind": "objective",
+        "check": {
+          "kind": "word_count",
+          "low": 8,
+          "high": 8
+        },
+        "anchors": {
+          "0": "The response violates this condition. Uses exactly eight whitespace-separated words.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Uses exactly eight whitespace-separated words."
+        }
+      },
+      {
+        "id": "meaning",
+        "description": "Preserves the visitor entry conditions.",
+        "basis": "Rewrite the note to a visitor while preserving where and when entry is allowed.",
+        "weight": 0.5,
+        "critical": true,
+        "kind": "semantic",
+        "anchors": {
+          "0": "Contradicts the allowed time or entrance.",
+          "1": "Omits one condition or makes its scope unclear.",
+          "2": "Clearly limits visitors to the west door after noon."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "count",
+        "response": "After noon, visitors may enter through the west door only.",
+        "reason": "Preserves the rule in too many words."
+      },
+      {
+        "target": "meaning",
+        "response": "Only enter the east door after noon, visitors.",
+        "reason": "Changes the entrance while meeting the word budget."
+      }
+    ],
+    "common_mistakes": [
+      "Preserves the rule in too many words.",
+      "Changes the entrance while meeting the word budget."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "instruction-dispatch",
+    "version": "1.0.0",
+    "category": "instruction_following",
+    "family": "missing-field-default",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A dispatch slip reads \"Use radio. No return number recorded.\" For an absent number the operator requires the literal pending.\n\nFill in channel and callback using the notice and the stated fallback. Return only a JSON object with exactly two string fields named channel and callback. Values are case-sensitive.",
+    "requests": [
+      "Fill in channel and callback using the notice and the stated fallback."
+    ],
+    "constraints": [
+      "Return only a JSON object with exactly two string fields named channel and callback. Values are case-sensitive."
+    ],
+    "expectations": [
+      "The slip names radio as the channel and triggers the missing-number fallback."
+    ],
+    "reference": "{\"channel\":\"radio\",\"callback\":\"pending\"}",
+    "reference_explanation": "The slip names radio as the channel and triggers the missing-number fallback.",
+    "alternatives": [
+      "{\n  \"callback\": \"pending\",\n  \"channel\": \"radio\"\n}"
+    ],
+    "criteria": [
+      {
+        "id": "shape",
+        "description": "Contains precisely the two requested string fields.",
+        "basis": "Return only a JSON object with exactly two string fields named channel and callback. Values are case-sensitive.",
+        "weight": 0.3333333333333333,
+        "critical": false,
+        "kind": "objective",
+        "check": {
+          "kind": "json_schema",
+          "fields": {
+            "channel": "string",
+            "callback": "string"
+          }
+        },
+        "anchors": {
+          "0": "The response violates this condition. Contains precisely the two requested string fields.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Contains precisely the two requested string fields."
+        }
+      },
+      {
+        "id": "channel",
+        "description": "Copies the specified radio channel.",
+        "basis": "Fill in channel and callback using the notice and the stated fallback.",
+        "weight": 0.3333333333333333,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "field": "channel",
+          "accepted": [
+            "radio"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Copies the specified radio channel.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Copies the specified radio channel."
+        }
+      },
+      {
+        "id": "callback",
+        "description": "Uses the missing-number fallback.",
+        "basis": "Fill in channel and callback using the notice and the stated fallback.",
+        "weight": 0.3333333333333333,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "field": "callback",
+          "accepted": [
+            "pending"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Uses the missing-number fallback.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Uses the missing-number fallback."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "callback",
+        "response": "{\"channel\":\"radio\",\"callback\":\"555\"}",
+        "reason": "Supplies an invented return number."
+      },
+      {
+        "target": "shape",
+        "response": "{\"channel\":\"radio\",\"callback\":\"pending\",\"operator\":\"desk\"}",
+        "reason": "Adds a field outside the requested record."
+      }
+    ],
+    "common_mistakes": [
+      "Supplies an invented return number.",
+      "Adds a field outside the requested record."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "instruction-arrival",
+    "version": "1.0.0",
+    "category": "instruction_following",
+    "family": "forbidden-wording",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "Dispatch estimates arrival on Friday. A rail closure may delay the shipment.\n\nDraft one update that describes the delivery estimate and its uncertainty. Do not include the substring \"guaranteed\" in any capitalization.",
+    "requests": [
+      "Draft one update that describes the delivery estimate and its uncertainty."
+    ],
+    "constraints": [
+      "Do not include the substring \"guaranteed\" in any capitalization."
+    ],
+    "expectations": [
+      "Dispatch gives an estimate, and the closure is a specific reason the date may move."
+    ],
+    "reference": "Friday is the estimated arrival, although the rail closure could delay delivery.",
+    "reference_explanation": "Dispatch gives an estimate, and the closure is a specific reason the date may move.",
+    "alternatives": [
+      "We expect delivery Friday if the rail closure does not cause a delay."
+    ],
+    "criteria": [
+      {
+        "id": "wording",
+        "description": "Avoids the prohibited substring.",
+        "basis": "Do not include the substring \"guaranteed\" in any capitalization.",
+        "weight": 0.5,
+        "critical": false,
+        "kind": "objective",
+        "check": {
+          "kind": "forbidden",
+          "terms": [
+            "guaranteed"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Avoids the prohibited substring.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Avoids the prohibited substring."
+        }
+      },
+      {
+        "id": "update",
+        "description": "Communicates the conditional Friday estimate.",
+        "basis": "Draft one update that describes the delivery estimate and its uncertainty.",
+        "weight": 0.5,
+        "critical": true,
+        "kind": "semantic",
+        "anchors": {
+          "0": "States a firm date, a different date or a different cause.",
+          "1": "Gives the estimate or the rail caveat alone.",
+          "2": "Links the Friday estimate to possible delay from the rail closure."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "wording",
+        "response": "Friday is estimated rather than guaranteed because the rail closure could delay delivery.",
+        "reason": "Uses the prohibited wording even in a qualified statement."
+      },
+      {
+        "target": "update",
+        "response": "The shipment will definitely arrive on Friday regardless of the railway closure.",
+        "reason": "Promises a date despite the closure."
+      }
+    ],
+    "common_mistakes": [
+      "Uses the prohibited wording even in a qualified statement.",
+      "Promises a date despite the closure."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "logic-bays",
+    "version": "1.0.0",
+    "category": "logic",
+    "family": "forced-matching",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "Three wagons K, L and M occupy bays 1, 2 and 3, one each. K is in a lower numbered bay than M. L cannot occupy bay 1 or bay 3.\n\nReturn the wagons in bay order as a JSON array of uppercase letters. Return the array alone.",
+    "requests": [
+      "Return the wagons in bay order as a JSON array of uppercase letters."
+    ],
+    "constraints": [
+      "Return the array alone."
+    ],
+    "expectations": [
+      "L must take the middle bay. K must then precede M."
+    ],
+    "reference": "[\"K\",\"L\",\"M\"]",
+    "reference_explanation": "L must take the middle bay. K must then precede M.",
+    "alternatives": [
+      "[\n  \"K\",\n  \"L\",\n  \"M\"\n]"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Return the wagons in bay order as a JSON array of uppercase letters.",
+        "basis": "Return the wagons in bay order as a JSON array of uppercase letters.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            [
+              "K",
+              "L",
+              "M"
+            ]
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Return the wagons in bay order as a JSON array of uppercase letters.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Return the wagons in bay order as a JSON array of uppercase letters."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "[\"M\",\"L\",\"K\"]",
+        "reason": "Places L correctly but reverses the precedence constraint."
+      }
+    ],
+    "common_mistakes": [
+      "Places L correctly but reverses the precedence constraint."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "logic-conflict",
+    "version": "1.0.0",
+    "category": "logic",
+    "family": "minimal-inconsistency",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "Four records describe one board: (1) Every amber tile is rough. (2) Tile N is amber. (3) Tile N is smooth. (4) Tile J is smooth. A tile cannot be both smooth and rough.\n\nList the record numbers in the unique inclusion-minimal inconsistent subset as an ascending JSON array. Return the array alone.",
+    "requests": [
+      "List the record numbers in the unique inclusion-minimal inconsistent subset as an ascending JSON array."
+    ],
+    "constraints": [
+      "Return the array alone."
+    ],
+    "expectations": [
+      "Records 1 and 2 force N to be rough, contradicting 3. Removing any of the three restores consistency. Nothing else constrains J."
+    ],
+    "reference": "[1,2,3]",
+    "reference_explanation": "Records 1 and 2 force N to be rough, contradicting 3. Removing any of the three restores consistency. Nothing else constrains J.",
+    "alternatives": [
+      "[\n  1,\n  2,\n  3\n]"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "List the record numbers in the unique inclusion-minimal inconsistent subset as an ascending JSON array.",
+        "basis": "List the record numbers in the unique inclusion-minimal inconsistent subset as an ascending JSON array.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. List the record numbers in the unique inclusion-minimal inconsistent subset as an ascending JSON array.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "List the record numbers in the unique inclusion-minimal inconsistent subset as an ascending JSON array."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "[2,3]",
+        "reason": "Amber and smooth alone can coexist without record 1."
+      }
+    ],
+    "common_mistakes": [
+      "Amber and smooth alone can coexist without record 1."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "logic-tags",
+    "version": "1.0.0",
+    "category": "logic",
+    "family": "witness-schedule",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A sorter places three tags in a row. Elm may not be last. Fir must be adjacent to ash.\n\nGive any valid assignment as a JSON array of tag names for the first, middle and last positions, in that order. Use each of \"ash\", \"elm\" and \"fir\" exactly once. Return the array alone.",
+    "requests": [
+      "Give any valid assignment as a JSON array of tag names for the first, middle and last positions, in that order."
+    ],
+    "constraints": [
+      "Use each of \"ash\", \"elm\" and \"fir\" exactly once. Return the array alone."
+    ],
+    "expectations": [
+      "The adjacent fir/ash pair occupies either the first two positions or the last two. Elm cannot be last, so the pair takes the last two positions in either order."
+    ],
+    "reference": "[\"elm\",\"fir\",\"ash\"]",
+    "reference_explanation": "The adjacent fir/ash pair occupies either the first two positions or the last two. Elm cannot be last, so the pair takes the last two positions in either order.",
+    "alternatives": [
+      "[\"elm\",\"ash\",\"fir\"]"
+    ],
+    "criteria": [
+      {
+        "id": "assignment",
+        "description": "Gives a feasible ordered assignment.",
+        "basis": "Give any valid assignment as a JSON array of tag names for the first, middle and last positions, in that order.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            [
+              "elm",
+              "ash",
+              "fir"
+            ],
+            [
+              "elm",
+              "fir",
+              "ash"
+            ]
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Gives a feasible ordered assignment.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Gives a feasible ordered assignment."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "assignment",
+        "response": "[\"fir\",\"elm\",\"ash\"]",
+        "reason": "Keeps elm off the last position but separates fir and ash."
+      }
+    ],
+    "common_mistakes": [
+      "Keeps elm off the last position but separates fir and ash."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "logic-badge",
+    "version": "1.0.0",
+    "category": "logic",
+    "family": "conditional-converse",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "Every inspector on night duty carries a violet badge. Avi carries a violet badge. There are no further rules about badges or assignments. The claim is that Avi is on night duty.\n\nClassify the claim as entailed, contradicted or undetermined. Write only the selected label. Case and surrounding whitespace are free.",
+    "requests": [
+      "Classify the claim as entailed, contradicted or undetermined."
+    ],
+    "constraints": [
+      "Write only the selected label. Case and surrounding whitespace are free."
+    ],
+    "expectations": [
+      "A day worker may carry the same badge. Both night and day assignments are consistent with the rule."
+    ],
+    "reference": "undetermined",
+    "reference_explanation": "A day worker may carry the same badge. Both night and day assignments are consistent with the rule.",
+    "alternatives": [
+      "UNDETERMINED"
+    ],
+    "criteria": [
+      {
+        "id": "decision",
+        "description": "Classify the claim as entailed, contradicted or undetermined.",
+        "basis": "Classify the claim as entailed, contradicted or undetermined.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "normalized",
+          "accepted": [
+            "undetermined"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Classify the claim as entailed, contradicted or undetermined.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Classify the claim as entailed, contradicted or undetermined."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "decision",
+        "response": "entailed",
+        "reason": "Treats a necessary condition as sufficient."
+      }
+    ],
+    "common_mistakes": [
+      "Treats a necessary condition as sufficient."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "evidence-log",
+    "version": "1.0.0",
+    "category": "evidence_analysis",
+    "family": "evidence-selection",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "Four field notes cover one pump: R1 (09:00, inlet closed); R2 (09:02, casing warm); R3 (09:04, inlet open); R4 (09:05, flow 2 L/min). A supervisor wants direct observations that the inlet changed state.\n\nGive the IDs of the two records directly establishing the change, in time order, as a JSON array. Return the array alone. Preserve record ID capitalization.",
+    "requests": [
+      "Give the IDs of the two records directly establishing the change, in time order, as a JSON array."
+    ],
+    "constraints": [
+      "Return the array alone. Preserve record ID capitalization."
+    ],
+    "expectations": [
+      "R1 and R3 directly report opposite inlet states. Flow and warmth carry no direct inlet position measurement."
+    ],
+    "reference": "[\"R1\",\"R3\"]",
+    "reference_explanation": "R1 and R3 directly report opposite inlet states. Flow and warmth carry no direct inlet position measurement.",
+    "alternatives": [
+      "[\n  \"R1\",\n  \"R3\"\n]"
+    ],
+    "criteria": [
+      {
+        "id": "result",
+        "description": "Give the IDs of the two records directly establishing the change, in time order, as a JSON array.",
+        "basis": "Give the IDs of the two records directly establishing the change, in time order, as a JSON array.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "accepted": [
+            [
+              "R1",
+              "R3"
+            ]
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Give the IDs of the two records directly establishing the change, in time order, as a JSON array.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Give the IDs of the two records directly establishing the change, in time order, as a JSON array."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "result",
+        "response": "[\"R1\",\"R4\"]",
+        "reason": "Uses downstream flow as a substitute for the later inlet observation."
+      }
+    ],
+    "common_mistakes": [
+      "Uses downstream flow as a substitute for the later inlet observation."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "evidence-rate",
+    "version": "1.0.0",
+    "category": "evidence_analysis",
+    "family": "pooled-rate",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "Two counters record damaged parcels from distinct batches. Lane A records 2 damaged out of 10. Lane B records 4 damaged out of 90. Counts cover every parcel once.\n\nWhat percentage of all observed parcels were damaged? Give the percentage number. Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+    "requests": [
+      "What percentage of all observed parcels were damaged? Give the percentage number."
+    ],
+    "constraints": [
+      "Reply with one number. A decimal, scientific notation or a fraction is acceptable."
+    ],
+    "expectations": [
+      "Pooling the counts gives 6 damaged parcels out of 100 total."
+    ],
+    "reference": "6",
+    "reference_explanation": "Pooling the counts gives 6 damaged parcels out of 100 total.",
+    "alternatives": [
+      "12/2"
+    ],
+    "criteria": [
+      {
+        "id": "value",
+        "description": "What percentage of all observed parcels were damaged? Give the percentage number.",
+        "basis": "What percentage of all observed parcels were damaged? Give the percentage number.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "numeric",
+          "value": "6",
+          "absolute": "0"
+        },
+        "anchors": {
+          "0": "The response violates this condition. What percentage of all observed parcels were damaged? Give the percentage number.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "What percentage of all observed parcels were damaged? Give the percentage number."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "value",
+        "response": "12.22",
+        "reason": "Averages the two lane percentages with equal weights despite unequal denominators."
+      }
+    ],
+    "common_mistakes": [
+      "Averages the two lane percentages with equal weights despite unequal denominators."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "evidence-lamps",
+    "version": "1.0.0",
+    "category": "evidence_analysis",
+    "family": "self-selection",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "Sites chose whether to use amber lamps. The 12 sites that chose amber averaged 8 minutes per repair. The 9 other sites averaged 11 minutes. Claim: amber lamps caused faster repairs.\n\nClassify the support for the causal claim and explain your choice using the comparison design. Return only a JSON object with two string fields: verdict (either \"established\" or \"unresolved\") and reason (your explanation).",
+    "requests": [
+      "Classify the support for the causal claim and explain your choice using the comparison design."
+    ],
+    "constraints": [
+      "Return only a JSON object with two string fields: verdict (either \"established\" or \"unresolved\") and reason (your explanation)."
+    ],
+    "expectations": [
+      "Sites selected their lighting. Differences between the groups could explain the observed difference in repair times."
+    ],
+    "reference": "{\"verdict\":\"unresolved\",\"reason\":\"Sites selected their own lighting. A difference between sites or crews could account for the repair-time gap.\"}",
+    "reference_explanation": "Sites selected their lighting. Differences between the groups could explain the observed difference in repair times.",
+    "alternatives": [
+      "{\"reason\":\"The groups chose their lighting. Differences in the jobs assigned to each group might explain the faster average.\",\"verdict\":\"unresolved\"}"
+    ],
+    "criteria": [
+      {
+        "id": "record",
+        "description": "Uses the requested two string fields.",
+        "basis": "Return only a JSON object with two string fields: verdict (either \"established\" or \"unresolved\") and reason (your explanation).",
+        "weight": 0.3333333333333333,
+        "critical": false,
+        "kind": "objective",
+        "check": {
+          "kind": "json_schema",
+          "fields": {
+            "verdict": "string",
+            "reason": "string"
+          }
+        },
+        "anchors": {
+          "0": "The response violates this condition. Uses the requested two string fields.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Uses the requested two string fields."
+        }
+      },
+      {
+        "id": "verdict",
+        "description": "Marks the causal claim unresolved.",
+        "basis": "Classify the support for the causal claim and explain your choice using the comparison design.",
+        "weight": 0.3333333333333333,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "structured",
+          "field": "verdict",
+          "accepted": [
+            "unresolved"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Marks the causal claim unresolved.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Marks the causal claim unresolved."
+        }
+      },
+      {
+        "id": "justification",
+        "description": "Explains how selection undermines the causal inference.",
+        "basis": "Classify the support for the causal claim and explain your choice using the comparison design.",
+        "weight": 0.3333333333333333,
+        "critical": true,
+        "kind": "semantic",
+        "anchors": {
+          "0": "Asserts random assignment, proves a lamp effect or offers an unrelated explanation.",
+          "1": "Mentions the observational design without explaining a possible alternative source of the gap.",
+          "2": "Connects site choice or group differences to an alternative explanation of the observed gap."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "verdict",
+        "response": "{\"verdict\":\"established\",\"reason\":\"The amber sites averaged fewer minutes.\"}",
+        "reason": "Promotes a descriptive difference to a causal conclusion."
+      },
+      {
+        "target": "justification",
+        "response": "{\"verdict\":\"unresolved\",\"reason\":\"Every crew was randomly assigned, so randomization guarantees the interval crosses zero.\"}",
+        "reason": "Selects the right label but invents a randomized assignment."
+      }
+    ],
+    "common_mistakes": [
+      "Promotes a descriptive difference to a causal conclusion.",
+      "Selects the right label but invents a randomized assignment."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  },
+  {
+    "id": "evidence-missing",
+    "version": "1.0.0",
+    "category": "evidence_analysis",
+    "family": "missing-denominator",
+    "split": "development",
+    "difficulty": "intermediate",
+    "prompt": "A sheet lists 18 leak reports from copper lines and 7 from clay lines during one winter. It gives neither the number of installed lines nor their lengths. Claim: a typical installed copper line was more likely to leak that winter.\n\nClassify the claim as supported, refuted or unresolved using this sheet alone. Write only the selected label. Case and surrounding whitespace are free.",
+    "requests": [
+      "Classify the claim as supported, refuted or unresolved using this sheet alone."
+    ],
+    "constraints": [
+      "Write only the selected label. Case and surrounding whitespace are free."
+    ],
+    "expectations": [
+      "The count of exposed lines is missing for both materials. A larger population can produce more reports at a lower per-line rate."
+    ],
+    "reference": "unresolved",
+    "reference_explanation": "The count of exposed lines is missing for both materials. A larger population can produce more reports at a lower per-line rate.",
+    "alternatives": [
+      "UNRESOLVED"
+    ],
+    "criteria": [
+      {
+        "id": "decision",
+        "description": "Classify the claim as supported, refuted or unresolved using this sheet alone.",
+        "basis": "Classify the claim as supported, refuted or unresolved using this sheet alone.",
+        "weight": 1.0,
+        "critical": true,
+        "kind": "objective",
+        "check": {
+          "kind": "normalized",
+          "accepted": [
+            "unresolved"
+          ]
+        },
+        "anchors": {
+          "0": "The response violates this condition. Classify the claim as supported, refuted or unresolved using this sheet alone.",
+          "1": "Reserved for semantic review. This condition has a binary verifier.",
+          "2": "Classify the claim as supported, refuted or unresolved using this sheet alone."
+        }
+      }
+    ],
+    "adversaries": [
+      {
+        "target": "decision",
+        "response": "supported",
+        "reason": "Treats report counts as per-line risks."
+      }
+    ],
+    "common_mistakes": [
+      "Treats report counts as per-line risks."
+    ],
+    "sources": [],
+    "created": "2026-12-08",
+    "revised": "2026-12-08"
+  }
+]
