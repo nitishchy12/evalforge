@@ -1,0 +1,26 @@
+name: Verify EvalForge
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.32"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - run: uv sync --locked
+      - run: make lint typecheck
+      - run: uv run pytest --cov=app --cov-report=term-missing --cov-report=xml --junitxml=junit.xml
+      - run: make benchmarks docs build
+      - run: docker build -t evalforge:ci .
+      - run: docker run --rm --network none evalforge:ci python -m app.cli demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          path: |
+            junit.xml
+            coverage.xml

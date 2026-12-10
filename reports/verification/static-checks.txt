@@ -1,0 +1,4 @@
+All checks passed!
+28 files already formatted
+Success: no issues found in 16 source files
+Resolved 67 packages in 1ms

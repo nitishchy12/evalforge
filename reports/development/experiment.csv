@@ -1,0 +1,65 @@
+experiment,mode,assessment_basis,assessment_event,task,category,side,model,generation_status,evaluation_status,success,score,response
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,evidence-lamps,evidence_analysis,A,baseline,ok,pending_review,False,0.0,"{""verdict"":""established"",""reason"":""The amber sites averaged fewer minutes.""}"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,evidence-lamps,evidence_analysis,B,candidate,ok,pending_review,,,"{""reason"":""The groups chose their lighting. Differences in the jobs assigned to each group might explain the faster average."",""verdict"":""unresolved""}"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,evidence-log,evidence_analysis,A,baseline,ok,evaluated,True,1.0,"[""R1"",""R3""]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,evidence-log,evidence_analysis,B,candidate,ok,evaluated,True,1.0,"[
+  ""R1"",
+  ""R3""
+]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,evidence-missing,evidence_analysis,A,baseline,ok,evaluated,True,1.0,unresolved
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,evidence-missing,evidence_analysis,B,candidate,ok,evaluated,False,0.0,supported
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,evidence-rate,evidence_analysis,A,baseline,ok,evaluated,True,1.0,6
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,evidence-rate,evidence_analysis,B,candidate,ok,evaluated,True,1.0,12/2
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,instruction-arrival,instruction_following,A,baseline,ok,pending_review,,,"Friday is the estimated arrival, although the rail closure could delay delivery."
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,instruction-arrival,instruction_following,B,candidate,ok,pending_review,,,We expect delivery Friday if the rail closure does not cause a delay.
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,instruction-dispatch,instruction_following,A,baseline,ok,evaluated,True,1.0,"{""channel"":""radio"",""callback"":""pending""}"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,instruction-dispatch,instruction_following,B,candidate,ok,evaluated,False,0.0,"{""channel"":""radio"",""callback"":""555""}"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,instruction-door,instruction_following,A,baseline,ok,pending_review,,,"Visitors: west door only, and only after noon."
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,instruction-door,instruction_following,B,candidate,ok,pending_review,,,"Visitors: after noon, enter via west door only."
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,instruction-racks,instruction_following,A,baseline,ok,evaluated,True,1.0,A1/M2/R9
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,instruction-racks,instruction_following,B,candidate,ok,evaluated,True,1.0,A1|M2|R9
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,logic-badge,logic,A,baseline,ok,evaluated,False,0.0,entailed
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,logic-badge,logic,B,candidate,ok,evaluated,True,1.0,UNDETERMINED
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,logic-bays,logic,A,baseline,ok,evaluated,True,1.0,"[""K"",""L"",""M""]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,logic-bays,logic,B,candidate,ok,evaluated,True,1.0,"[
+  ""K"",
+  ""L"",
+  ""M""
+]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,logic-conflict,logic,A,baseline,ok,evaluated,True,1.0,"[1,2,3]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,logic-conflict,logic,B,candidate,ok,evaluated,False,0.0,"[2,3]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,logic-tags,logic,A,baseline,ok,evaluated,True,1.0,"[""elm"",""fir"",""ash""]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,logic-tags,logic,B,candidate,ok,evaluated,False,0.0,"[""fir"",""elm"",""ash""]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,math-crate,mathematics,A,baseline,ok,evaluated,True,1.0,21
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,math-crate,mathematics,B,candidate,ok,evaluated,True,1.0,42/2
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,math-draw,mathematics,A,baseline,ok,evaluated,False,0.0,1/10
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,math-draw,mathematics,B,candidate,ok,evaluated,True,1.0,2/14
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,math-layout,mathematics,A,baseline,ok,evaluated,False,0.0,4
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,math-layout,mathematics,B,candidate,ok,evaluated,True,1.0,16/2
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,math-meter,mathematics,A,baseline,ok,evaluated,True,1.0,12
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,math-meter,mathematics,B,candidate,ok,evaluated,True,1.0,12.0
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,software-ledger,software_engineering,A,baseline,ok,evaluated,True,1.0,"{""oak"":5,""ash"":6}"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,software-ledger,software_engineering,B,candidate,ok,evaluated,True,1.0,"{
+  ""ash"": 6,
+  ""oak"": 5
+}"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,software-page,software_engineering,A,baseline,ok,evaluated,True,1.0,"[[8,""d""],[9,""a""]]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,software-page,software_engineering,B,candidate,ok,evaluated,True,1.0,"[
+  [
+    8,
+    ""d""
+  ],
+  [
+    9,
+    ""a""
+  ]
+]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,software-race,software_engineering,A,baseline,ok,evaluated,True,1.0,"[4,5,7,10]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,software-race,software_engineering,B,candidate,ok,evaluated,True,1.0,"[
+  4,
+  5,
+  7,
+  10
+]"
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,software-standby,software_engineering,A,baseline,ok,evaluated,False,0.0,3
+fba9865f-bd31-49db-b461-4c3d68489b24,offline fixture demonstration,recorded,,software-standby,software_engineering,B,candidate,ok,evaluated,False,0.0,3

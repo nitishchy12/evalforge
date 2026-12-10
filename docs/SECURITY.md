@@ -1,0 +1,20 @@
+# Security and operating boundary
+
+The supported deployment is a local, single-owner evaluation workstation. FastAPI stores a cryptographically random owner token in an owner-only directory and an owner-read/write file. Concurrent workers reuse the same token. The data, execution and review endpoints require the bearer credential. The health probe and OpenAPI description are public. HTTP error responses omit SQL parameters, provider authorization headers and private provider error bodies.
+
+The API command, dashboard configuration and published Compose ports use loopback on the host. The trusted-host middleware and browser origin check restrict requests. The dashboard asks for the owner's token, keeps it in the Streamlit session and forwards it only to the server-configured API. Locking the workspace clears the session. Run `uv run python -m app.cli token` in a private terminal to retrieve the credential. An operator may supply a private `EVALFORGE_ACCESS_TOKEN` of 32–256 URL-safe characters. Restart all API workers when rotating the token. Treat control of the owner's account, database or configured API destination as full experiment access.
+
+## Generation and review
+
+- Offline fixtures make no model-network request. Metered adapters require an explicit operator enablement, a provider credential, a verified per-attempt cost ceiling and an adequate experiment budget. Request ceilings include bounded retries. Use provider-side spending controls with the local reservation. A dishonest or stale tariff estimate can understate charges.
+- The remote adapters set the service endpoint in code. Only the operator can select the local inference endpoint, which requires a literal loopback address. Provider requests disable redirects and environment proxies. Authenticated success envelopes and model text can contain sensitive task content. Raw records and exports need the same access controls as their inputs.
+- The server bounds provider response reads. Objective checks impose limits on JSON nesting, number sizes and answer length. Unsupported precision that exceeds the verifier's safety limits yields an evaluation error.
+- The program task interprets four arithmetic operations over a small, explicitly stated expression grammar. Its input domain is finite and fully tested. The interpreter accepts no file, network, process, import, dynamic evaluation or host-language operation. Ordinary generated Python and shell programs remain text. Running the framework inside Docker does not make arbitrary program execution safe.
+- Responses enter the judge as structured untrusted evidence. Both judge orderings must satisfy a strict schema and quote existing text. The judge has no tools. Human reviewers can inspect every inconsistency. An adversarial response may still bias a semantic judgment.
+- CSV exports escape formula-like cell prefixes. Markdown table cells escape response markup. JSON preserves original text for reproduction. Preserve the original JSON for forensic comparisons.
+
+## Deployment requirements
+
+Review labels are pseudonyms under one owner's authority. An authenticated, multi-reviewer deployment needs separate reviewer accounts and roles, assignment isolation, identity-bound submissions and protection against access to unblinded reports. A public deployment also needs TLS, a trusted proxy configuration, firewall restrictions, per-user budgets and rate limits, data retention, credential rotation, database backup/restore testing and operational monitoring. Private API keys belong in the operator environment or a secret manager. Keep real environment files, database passwords, DB files and the owner token outside version control.
+
+The container runs as UID 10001. Compose drops Linux capabilities, prevents new privileges and keeps the database volume on the API service. Publishing a port on a different interface or exposing a Docker socket changes this boundary. This release includes local integration checks and a date-scoped dependency audit. Those checks do not constitute an external penetration test or a guarantee about future dependencies.

@@ -1,0 +1,15 @@
+name: Release hygiene
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.32"
+      - run: uv export --locked --no-dev --no-emit-project --no-hashes --format requirements-txt -o /tmp/evalforge-requirements.txt
+      - run: uvx --python 3.12 --from pip-audit==2.9.0 pip-audit --disable-pip --no-deps -r /tmp/evalforge-requirements.txt
+      - run: docker run --rm -v "$PWD:/src:ro" zricethezav/gitleaks:v8.24.3 dir /src --redact

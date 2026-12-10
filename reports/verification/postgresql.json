@@ -1,0 +1,10 @@
+{
+  "server_version": "16.14",
+  "driver": "psycopg",
+  "mode": "offline fixture demonstration",
+  "run_id": "cd65ba66-4d0b-453e-917f-d47e09367254",
+  "rows": 4,
+  "pairs": 2,
+  "status": "complete",
+  "blind_assignment": "verified"
+}

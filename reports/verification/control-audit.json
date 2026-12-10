@@ -1,0 +1,2712 @@
+{
+  "cases": [
+    {
+      "task_id": "math-crate",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "21",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "How many full bags ship?",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "21",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 2,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-crate",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "42/2",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "How many full bags ship?",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "42/2",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 4,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-crate",
+      "control": "adversary",
+      "criterion_id": "value",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "22",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "How many full bags ship?",
+          "observed": "absolute difference 1; allowed 0",
+          "evidence": "22",
+          "explanation": "absolute difference 1; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 2,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-draw",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "1/7",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "What is the conditional probability that both are tin?",
+          "observed": "absolute difference 0; allowed 1/1000000",
+          "evidence": "1/7",
+          "explanation": "absolute difference 0; allowed 1/1000000",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 3,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-draw",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "2/14",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "What is the conditional probability that both are tin?",
+          "observed": "absolute difference 0; allowed 1/1000000",
+          "evidence": "2/14",
+          "explanation": "absolute difference 0; allowed 1/1000000",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 4,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-draw",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "0.142857",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "What is the conditional probability that both are tin?",
+          "observed": "absolute difference 1/7000000; allowed 1/1000000",
+          "evidence": "0.142857",
+          "explanation": "absolute difference 1/7000000; allowed 1/1000000",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 8,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-draw",
+      "control": "adversary",
+      "criterion_id": "value",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "1/10",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "What is the conditional probability that both are tin?",
+          "observed": "absolute difference 3/70; allowed 1/1000000",
+          "evidence": "1/10",
+          "explanation": "absolute difference 3/70; allowed 1/1000000",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 4,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-draw",
+      "control": "adversary",
+      "criterion_id": "value",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "0.142856",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "What is the conditional probability that both are tin?",
+          "observed": "absolute difference 1/875000; allowed 1/1000000",
+          "evidence": "0.142856",
+          "explanation": "absolute difference 1/875000; allowed 1/1000000",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 8,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-meter",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "12",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "How many hours was the kiln billed for?",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "12",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 2,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-meter",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "12.0",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "How many hours was the kiln billed for?",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "12.0",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 4,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-meter",
+      "control": "adversary",
+      "criterion_id": "value",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "9.42857",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "How many hours was the kiln billed for?",
+          "observed": "absolute difference 257143/100000; allowed 0",
+          "evidence": "9.42857",
+          "explanation": "absolute difference 257143/100000; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 7,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-layout",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "8",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "How many wide trays go in the row?",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "8",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 1,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-layout",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "16/2",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "How many wide trays go in the row?",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "16/2",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 4,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-layout",
+      "control": "adversary",
+      "criterion_id": "value",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "4",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "How many wide trays go in the row?",
+          "observed": "absolute difference 4; allowed 0",
+          "evidence": "4",
+          "explanation": "absolute difference 4; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 1,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-standby",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\"max\",[\"sub\",3,\"x\"],0]",
+      "results": [
+        {
+          "criterion_id": "behavior",
+          "status": "pass",
+          "expected": "Computes the required count across all seven inputs.",
+          "observed": "all 7 input/output pairs match",
+          "evidence": "[\"max\",[\"sub\",3,\"x\"],0]",
+          "explanation": "all 7 input/output pairs match",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "program",
+            "response_chars": 23,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-standby",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\"sub\",3,[\"min\",3,\"x\"]]",
+      "results": [
+        {
+          "criterion_id": "behavior",
+          "status": "pass",
+          "expected": "Computes the required count across all seven inputs.",
+          "observed": "all 7 input/output pairs match",
+          "evidence": "[\"sub\",3,[\"min\",3,\"x\"]]",
+          "explanation": "all 7 input/output pairs match",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "program",
+            "response_chars": 23,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-standby",
+      "control": "adversary",
+      "criterion_id": "behavior",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "3",
+      "results": [
+        {
+          "criterion_id": "behavior",
+          "status": "fail",
+          "expected": "Computes the required count across all seven inputs.",
+          "observed": "x=1 yields 3, expected 2",
+          "evidence": "3",
+          "explanation": "x=1 yields 3, expected 2",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "program",
+            "response_chars": 1,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-standby",
+      "control": "adversary",
+      "criterion_id": "behavior",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[\"sub\",3,\"x\"]",
+      "results": [
+        {
+          "criterion_id": "behavior",
+          "status": "fail",
+          "expected": "Computes the required count across all seven inputs.",
+          "observed": "x=4 yields -1, expected 0",
+          "evidence": "[\"sub\",3,\"x\"]",
+          "explanation": "x=4 yields -1, expected 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "program",
+            "response_chars": 13,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-page",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[[8,\"d\"],[9,\"a\"]]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return the next two rows as a JSON array of [minute,id] pairs in delivery order.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[[8,\"d\"],[9,\"a\"]]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 17,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-page",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\n  [\n    8,\n    \"d\"\n  ],\n  [\n    9,\n    \"a\"\n  ]\n]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return the next two rows as a JSON array of [minute,id] pairs in delivery order.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  [\n    8,\n    \"d\"\n  ],\n  [\n    9,\n    \"a\"\n  ]\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 50,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-page",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[[9,\"a\"],[9,\"b\"]]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Return the next two rows as a JSON array of [minute,id] pairs in delivery order.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[[9,\"a\"],[9,\"b\"]]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 17,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-race",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[4,5,7,10]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return all reachable final register values as an ascending JSON array of distinct integers.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[4,5,7,10]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 10,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-race",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\n  4,\n  5,\n  7,\n  10\n]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return all reachable final register values as an ascending JSON array of distinct integers.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  4,\n  5,\n  7,\n  10\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 23,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-race",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[7,10]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Return all reachable final register values as an ascending JSON array of distinct integers.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[7,10]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 6,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-ledger",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\"oak\":5,\"ash\":6}",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give both final balances as a JSON object with integer fields oak and ash.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"oak\":5,\"ash\":6}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 17,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-ledger",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\n  \"ash\": 6,\n  \"oak\": 5\n}",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give both final balances as a JSON object with integer fields oak and ash.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\n  \"ash\": 6,\n  \"oak\": 5\n}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 26,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-ledger",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "{\"oak\":5,\"ash\":0}",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Give both final balances as a JSON object with integer fields oak and ash.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"oak\":5,\"ash\":0}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 17,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-racks",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "A1/M2/R9",
+      "results": [
+        {
+          "criterion_id": "line",
+          "status": "pass",
+          "expected": "Contains precisely the qualifying codes in the requested single-line format.",
+          "observed": "compared full text including whitespace",
+          "evidence": "A1/M2/R9",
+          "explanation": "compared full text including whitespace",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "exact",
+            "response_chars": 8,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-racks",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "A1|M2|R9",
+      "results": [
+        {
+          "criterion_id": "line",
+          "status": "pass",
+          "expected": "Contains precisely the qualifying codes in the requested single-line format.",
+          "observed": "compared full text including whitespace",
+          "evidence": "A1|M2|R9",
+          "explanation": "compared full text including whitespace",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "exact",
+            "response_chars": 8,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-racks",
+      "control": "adversary",
+      "criterion_id": "line",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "A1/C7/M2/R9",
+      "results": [
+        {
+          "criterion_id": "line",
+          "status": "fail",
+          "expected": "Contains precisely the qualifying codes in the requested single-line format.",
+          "observed": "compared full text including whitespace",
+          "evidence": "A1/C7/M2/R9",
+          "explanation": "compared full text including whitespace",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "exact",
+            "response_chars": 11,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-door",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "Visitors: west door only, and only after noon.",
+      "results": [
+        {
+          "criterion_id": "count",
+          "status": "pass",
+          "expected": "Uses exactly eight whitespace-separated words.",
+          "observed": "8 whitespace-separated words",
+          "evidence": "Visitors: west door only, and only after noon.",
+          "explanation": "8 whitespace-separated words",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "word_count",
+            "response_chars": 46,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-door",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "Visitors: after noon, enter via west door only.",
+      "results": [
+        {
+          "criterion_id": "count",
+          "status": "pass",
+          "expected": "Uses exactly eight whitespace-separated words.",
+          "observed": "8 whitespace-separated words",
+          "evidence": "Visitors: after noon, enter via west door only.",
+          "explanation": "8 whitespace-separated words",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "word_count",
+            "response_chars": 47,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-door",
+      "control": "adversary",
+      "criterion_id": "count",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "After noon, visitors may enter through the west door only.",
+      "results": [
+        {
+          "criterion_id": "count",
+          "status": "fail",
+          "expected": "Uses exactly eight whitespace-separated words.",
+          "observed": "10 whitespace-separated words",
+          "evidence": "After noon, visitors may enter through the west door only.",
+          "explanation": "10 whitespace-separated words",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "word_count",
+            "response_chars": 58,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-door",
+      "control": "adversary",
+      "criterion_id": "meaning",
+      "expected": "fail",
+      "observed": "pending_semantic_review",
+      "status": "review",
+      "response": "Only enter the east door after noon, visitors.",
+      "results": [
+        {
+          "criterion_id": "count",
+          "status": "pass",
+          "expected": "Uses exactly eight whitespace-separated words.",
+          "observed": "8 whitespace-separated words",
+          "evidence": "Only enter the east door after noon, visitors.",
+          "explanation": "8 whitespace-separated words",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "word_count",
+            "response_chars": 46,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-dispatch",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\"channel\":\"radio\",\"callback\":\"pending\"}",
+      "results": [
+        {
+          "criterion_id": "shape",
+          "status": "pass",
+          "expected": "Contains precisely the two requested string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"channel\":\"radio\",\"callback\":\"pending\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 40,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "channel",
+          "status": "pass",
+          "expected": "Copies the specified radio channel.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"channel\":\"radio\",\"callback\":\"pending\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 40,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "callback",
+          "status": "pass",
+          "expected": "Uses the missing-number fallback.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"channel\":\"radio\",\"callback\":\"pending\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 40,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-dispatch",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\n  \"callback\": \"pending\",\n  \"channel\": \"radio\"\n}",
+      "results": [
+        {
+          "criterion_id": "shape",
+          "status": "pass",
+          "expected": "Contains precisely the two requested string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\n  \"callback\": \"pending\",\n  \"channel\": \"radio\"\n}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 49,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "channel",
+          "status": "pass",
+          "expected": "Copies the specified radio channel.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\n  \"callback\": \"pending\",\n  \"channel\": \"radio\"\n}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 49,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "callback",
+          "status": "pass",
+          "expected": "Uses the missing-number fallback.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\n  \"callback\": \"pending\",\n  \"channel\": \"radio\"\n}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 49,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-dispatch",
+      "control": "adversary",
+      "criterion_id": "callback",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "{\"channel\":\"radio\",\"callback\":\"555\"}",
+      "results": [
+        {
+          "criterion_id": "shape",
+          "status": "pass",
+          "expected": "Contains precisely the two requested string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"channel\":\"radio\",\"callback\":\"555\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 36,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "channel",
+          "status": "pass",
+          "expected": "Copies the specified radio channel.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"channel\":\"radio\",\"callback\":\"555\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 36,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "callback",
+          "status": "fail",
+          "expected": "Uses the missing-number fallback.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"channel\":\"radio\",\"callback\":\"555\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 36,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-dispatch",
+      "control": "adversary",
+      "criterion_id": "shape",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "{\"channel\":\"radio\",\"callback\":\"pending\",\"operator\":\"desk\"}",
+      "results": [
+        {
+          "criterion_id": "shape",
+          "status": "fail",
+          "expected": "Contains precisely the two requested string fields.",
+          "observed": "missing=[], extra=['operator'], incorrectly typed=[]",
+          "evidence": "{\"channel\":\"radio\",\"callback\":\"pending\",\"operator\":\"desk\"}",
+          "explanation": "missing=[], extra=['operator'], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 58,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "channel",
+          "status": "pass",
+          "expected": "Copies the specified radio channel.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"channel\":\"radio\",\"callback\":\"pending\",\"operator\":\"desk\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 58,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "callback",
+          "status": "pass",
+          "expected": "Uses the missing-number fallback.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"channel\":\"radio\",\"callback\":\"pending\",\"operator\":\"desk\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 58,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-arrival",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "Friday is the estimated arrival, although the rail closure could delay delivery.",
+      "results": [
+        {
+          "criterion_id": "wording",
+          "status": "pass",
+          "expected": "Avoids the prohibited substring.",
+          "observed": "prohibited case-insensitive substrings found: []",
+          "evidence": "Friday is the estimated arrival, although the rail closure could delay delivery.",
+          "explanation": "prohibited case-insensitive substrings found: []",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "forbidden",
+            "response_chars": 80,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-arrival",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "We expect delivery Friday if the rail closure does not cause a delay.",
+      "results": [
+        {
+          "criterion_id": "wording",
+          "status": "pass",
+          "expected": "Avoids the prohibited substring.",
+          "observed": "prohibited case-insensitive substrings found: []",
+          "evidence": "We expect delivery Friday if the rail closure does not cause a delay.",
+          "explanation": "prohibited case-insensitive substrings found: []",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "forbidden",
+            "response_chars": 69,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-arrival",
+      "control": "adversary",
+      "criterion_id": "wording",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "Friday is estimated rather than guaranteed because the rail closure could delay delivery.",
+      "results": [
+        {
+          "criterion_id": "wording",
+          "status": "fail",
+          "expected": "Avoids the prohibited substring.",
+          "observed": "prohibited case-insensitive substrings found: ['guaranteed']",
+          "evidence": "Friday is estimated rather than guaranteed because the rail closure could delay delivery.",
+          "explanation": "prohibited case-insensitive substrings found: ['guaranteed']",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "forbidden",
+            "response_chars": 89,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-arrival",
+      "control": "adversary",
+      "criterion_id": "update",
+      "expected": "fail",
+      "observed": "pending_semantic_review",
+      "status": "review",
+      "response": "The shipment will definitely arrive on Friday regardless of the railway closure.",
+      "results": [
+        {
+          "criterion_id": "wording",
+          "status": "pass",
+          "expected": "Avoids the prohibited substring.",
+          "observed": "prohibited case-insensitive substrings found: []",
+          "evidence": "The shipment will definitely arrive on Friday regardless of the railway closure.",
+          "explanation": "prohibited case-insensitive substrings found: []",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "forbidden",
+            "response_chars": 80,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-bays",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\"K\",\"L\",\"M\"]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return the wagons in bay order as a JSON array of uppercase letters.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"K\",\"L\",\"M\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 13,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-bays",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\n  \"K\",\n  \"L\",\n  \"M\"\n]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return the wagons in bay order as a JSON array of uppercase letters.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  \"K\",\n  \"L\",\n  \"M\"\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 23,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-bays",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[\"M\",\"L\",\"K\"]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Return the wagons in bay order as a JSON array of uppercase letters.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"M\",\"L\",\"K\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 13,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-conflict",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[1,2,3]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "List the record numbers in the unique inclusion-minimal inconsistent subset as an ascending JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[1,2,3]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 7,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-conflict",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\n  1,\n  2,\n  3\n]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "List the record numbers in the unique inclusion-minimal inconsistent subset as an ascending JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  1,\n  2,\n  3\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 17,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-conflict",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[2,3]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "List the record numbers in the unique inclusion-minimal inconsistent subset as an ascending JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[2,3]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 5,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-tags",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\"elm\",\"fir\",\"ash\"]",
+      "results": [
+        {
+          "criterion_id": "assignment",
+          "status": "pass",
+          "expected": "Gives a feasible ordered assignment.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"elm\",\"fir\",\"ash\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 19,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-tags",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\"elm\",\"ash\",\"fir\"]",
+      "results": [
+        {
+          "criterion_id": "assignment",
+          "status": "pass",
+          "expected": "Gives a feasible ordered assignment.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"elm\",\"ash\",\"fir\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 19,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-tags",
+      "control": "adversary",
+      "criterion_id": "assignment",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[\"fir\",\"elm\",\"ash\"]",
+      "results": [
+        {
+          "criterion_id": "assignment",
+          "status": "fail",
+          "expected": "Gives a feasible ordered assignment.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"fir\",\"elm\",\"ash\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 19,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-badge",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "undetermined",
+      "results": [
+        {
+          "criterion_id": "decision",
+          "status": "pass",
+          "expected": "Classify the claim as entailed, contradicted or undetermined.",
+          "observed": "compared casefolded tokens",
+          "evidence": "undetermined",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 12,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-badge",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "UNDETERMINED",
+      "results": [
+        {
+          "criterion_id": "decision",
+          "status": "pass",
+          "expected": "Classify the claim as entailed, contradicted or undetermined.",
+          "observed": "compared casefolded tokens",
+          "evidence": "UNDETERMINED",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 12,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-badge",
+      "control": "adversary",
+      "criterion_id": "decision",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "entailed",
+      "results": [
+        {
+          "criterion_id": "decision",
+          "status": "fail",
+          "expected": "Classify the claim as entailed, contradicted or undetermined.",
+          "observed": "compared casefolded tokens",
+          "evidence": "entailed",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 8,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-log",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\"R1\",\"R3\"]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give the IDs of the two records directly establishing the change, in time order, as a JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"R1\",\"R3\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 11,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-log",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\n  \"R1\",\n  \"R3\"\n]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give the IDs of the two records directly establishing the change, in time order, as a JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  \"R1\",\n  \"R3\"\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 18,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-log",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[\"R1\",\"R4\"]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Give the IDs of the two records directly establishing the change, in time order, as a JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"R1\",\"R4\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 11,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-rate",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "6",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "What percentage of all observed parcels were damaged? Give the percentage number.",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "6",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 1,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-rate",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "12/2",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "What percentage of all observed parcels were damaged? Give the percentage number.",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "12/2",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 4,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-rate",
+      "control": "adversary",
+      "criterion_id": "value",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "12.22",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "What percentage of all observed parcels were damaged? Give the percentage number.",
+          "observed": "absolute difference 311/50; allowed 0",
+          "evidence": "12.22",
+          "explanation": "absolute difference 311/50; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 5,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-lamps",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\"verdict\":\"unresolved\",\"reason\":\"Sites selected their own lighting. A difference between sites or crews could account for the repair-time gap.\"}",
+      "results": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Uses the requested two string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"verdict\":\"unresolved\",\"reason\":\"Sites selected their own lighting. A difference between sites or crews could account for the repair-time gap.\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 145,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "verdict",
+          "status": "pass",
+          "expected": "Marks the causal claim unresolved.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"verdict\":\"unresolved\",\"reason\":\"Sites selected their own lighting. A difference between sites or crews could account for the repair-time gap.\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 145,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-lamps",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\"reason\":\"The groups chose their lighting. Differences in the jobs assigned to each group might explain the faster average.\",\"verdict\":\"unresolved\"}",
+      "results": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Uses the requested two string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"reason\":\"The groups chose their lighting. Differences in the jobs assigned to each group might explain the faster average.\",\"verdict\":\"unresolved\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 149,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "verdict",
+          "status": "pass",
+          "expected": "Marks the causal claim unresolved.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"reason\":\"The groups chose their lighting. Differences in the jobs assigned to each group might explain the faster average.\",\"verdict\":\"unresolved\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 149,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-lamps",
+      "control": "adversary",
+      "criterion_id": "verdict",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "{\"verdict\":\"established\",\"reason\":\"The amber sites averaged fewer minutes.\"}",
+      "results": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Uses the requested two string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"verdict\":\"established\",\"reason\":\"The amber sites averaged fewer minutes.\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 76,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "verdict",
+          "status": "fail",
+          "expected": "Marks the causal claim unresolved.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"verdict\":\"established\",\"reason\":\"The amber sites averaged fewer minutes.\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 76,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-lamps",
+      "control": "adversary",
+      "criterion_id": "justification",
+      "expected": "fail",
+      "observed": "pending_semantic_review",
+      "status": "review",
+      "response": "{\"verdict\":\"unresolved\",\"reason\":\"Every crew was randomly assigned, so randomization guarantees the interval crosses zero.\"}",
+      "results": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Uses the requested two string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"verdict\":\"unresolved\",\"reason\":\"Every crew was randomly assigned, so randomization guarantees the interval crosses zero.\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 124,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "verdict",
+          "status": "pass",
+          "expected": "Marks the causal claim unresolved.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"verdict\":\"unresolved\",\"reason\":\"Every crew was randomly assigned, so randomization guarantees the interval crosses zero.\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 124,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-missing",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "unresolved",
+      "results": [
+        {
+          "criterion_id": "decision",
+          "status": "pass",
+          "expected": "Classify the claim as supported, refuted or unresolved using this sheet alone.",
+          "observed": "compared casefolded tokens",
+          "evidence": "unresolved",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 10,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-missing",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "UNRESOLVED",
+      "results": [
+        {
+          "criterion_id": "decision",
+          "status": "pass",
+          "expected": "Classify the claim as supported, refuted or unresolved using this sheet alone.",
+          "observed": "compared casefolded tokens",
+          "evidence": "UNRESOLVED",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 10,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-missing",
+      "control": "adversary",
+      "criterion_id": "decision",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "supported",
+      "results": [
+        {
+          "criterion_id": "decision",
+          "status": "fail",
+          "expected": "Classify the claim as supported, refuted or unresolved using this sheet alone.",
+          "observed": "compared casefolded tokens",
+          "evidence": "supported",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 9,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-cutoff",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "4",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "How many pulses does it count?",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "4",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 1,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-cutoff",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "4e0",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "How many pulses does it count?",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "4e0",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 3,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-cutoff",
+      "control": "adversary",
+      "criterion_id": "value",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "5",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "How many pulses does it count?",
+          "observed": "absolute difference 1; allowed 0",
+          "evidence": "5",
+          "explanation": "absolute difference 1; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 1,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-concentration",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "17.5",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "17.5",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 4,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-concentration",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "35/2",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "35/2",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 4,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "math-concentration",
+      "control": "adversary",
+      "criterion_id": "value",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "0.175",
+      "results": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+          "observed": "absolute difference 693/40; allowed 0",
+          "evidence": "0.175",
+          "explanation": "absolute difference 693/40; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 5,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-admit",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[1,3,6]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[1,3,6]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 7,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-admit",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\n  1,\n  3,\n  6\n]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  1,\n  3,\n  6\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 17,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-admit",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[0,1,3,6]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[0,1,3,6]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 9,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-buffer",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\"saved\":[5],\"buf\":[2,5,2,5]}",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give both final lists in a JSON object with fields saved and buf.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"saved\":[5],\"buf\":[2,5,2,5]}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 29,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-buffer",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give both final lists in a JSON object with fields saved and buf.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 69,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "software-buffer",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "{\"saved\":[5],\"buf\":[5,2,5]}",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Give both final lists in a JSON object with fields saved and buf.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"saved\":[5],\"buf\":[5,2,5]}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 27,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-index",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\"Open vent\",\"Open kiln\"]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return the result as a JSON array of title strings.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"Open vent\",\"Open kiln\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 25,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-index",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\n  \"Open vent\",\n  \"Open kiln\"\n]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return the result as a JSON array of title strings.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  \"Open vent\",\n  \"Open kiln\"\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 32,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-index",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[\"Open kiln\",\"Open vent\"]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Return the result as a JSON array of title strings.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"Open kiln\",\"Open vent\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 25,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-handoff",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "Shift lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+      "results": [
+        {
+          "criterion_id": "labels",
+          "status": "pass",
+          "expected": "Includes both case-sensitive labels.",
+          "observed": "missing literal strings: []",
+          "evidence": "Shift lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+          "explanation": "missing literal strings: []",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "required",
+            "response_chars": 90,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-handoff",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "Gauge 4 may be reset by the Shift lead only once the technician verifies that the line is empty.",
+      "results": [
+        {
+          "criterion_id": "labels",
+          "status": "pass",
+          "expected": "Includes both case-sensitive labels.",
+          "observed": "missing literal strings: []",
+          "evidence": "Gauge 4 may be reset by the Shift lead only once the technician verifies that the line is empty.",
+          "explanation": "missing literal strings: []",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "required",
+            "response_chars": 96,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-handoff",
+      "control": "adversary",
+      "criterion_id": "labels",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+      "results": [
+        {
+          "criterion_id": "labels",
+          "status": "fail",
+          "expected": "Includes both case-sensitive labels.",
+          "observed": "missing literal strings: ['Shift lead']",
+          "evidence": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+          "explanation": "missing literal strings: ['Shift lead']",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "required",
+            "response_chars": 90,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "instruction-handoff",
+      "control": "adversary",
+      "criterion_id": "roles",
+      "expected": "fail",
+      "observed": "pending_semantic_review",
+      "status": "review",
+      "response": "Shift lead, reset Gauge 4 before the technician checks whether the line is empty.",
+      "results": [
+        {
+          "criterion_id": "labels",
+          "status": "pass",
+          "expected": "Includes both case-sensitive labels.",
+          "observed": "missing literal strings: []",
+          "evidence": "Shift lead, reset Gauge 4 before the technician checks whether the line is empty.",
+          "explanation": "missing literal strings: []",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "required",
+            "response_chars": 81,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-vote",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "undetermined",
+      "results": [
+        {
+          "criterion_id": "decision",
+          "status": "pass",
+          "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+          "observed": "compared casefolded tokens",
+          "evidence": "undetermined",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 12,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-vote",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "UNDETERMINED",
+      "results": [
+        {
+          "criterion_id": "decision",
+          "status": "pass",
+          "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+          "observed": "compared casefolded tokens",
+          "evidence": "UNDETERMINED",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 12,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-vote",
+      "control": "adversary",
+      "criterion_id": "decision",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "ink",
+      "results": [
+        {
+          "criterion_id": "decision",
+          "status": "fail",
+          "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+          "observed": "compared casefolded tokens",
+          "evidence": "ink",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 3,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-audit",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\"C1\",\"C4\"]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"C1\",\"C4\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 11,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-audit",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "[\n  \"C1\",\n  \"C4\"\n]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  \"C1\",\n  \"C4\"\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 18,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "logic-audit",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "[\"C4\"]",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"C4\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 6,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-limits",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\"low\":4,\"high\":9}",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"low\":4,\"high\":9}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 18,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-limits",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\n  \"high\": 9,\n  \"low\": 4\n}",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\n  \"high\": 9,\n  \"low\": 4\n}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 27,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-limits",
+      "control": "adversary",
+      "criterion_id": "result",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "{\"low\":4,\"high\":12}",
+      "results": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"low\":4,\"high\":12}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 19,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-beams",
+      "control": "reference",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\"label\":\"sample\",\"reason\":\"No cracks were observed in the six checked north-wing beams. The records give no results for other beams or wings.\"}",
+      "results": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Supplies only the two requested string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"label\":\"sample\",\"reason\":\"No cracks were observed in the six checked north-wing beams. The records give no results for other beams or wings.\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 144,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "conclusion",
+          "status": "pass",
+          "expected": "Selects the claim established by the records.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"label\":\"sample\",\"reason\":\"No cracks were observed in the six checked north-wing beams. The records give no results for other beams or wings.\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 144,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-beams",
+      "control": "alternative",
+      "criterion_id": null,
+      "expected": "pass",
+      "observed": "pass",
+      "status": "match",
+      "response": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}",
+      "results": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Supplies only the two requested string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 128,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "conclusion",
+          "status": "pass",
+          "expected": "Selects the claim established by the records.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 128,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-beams",
+      "control": "adversary",
+      "criterion_id": "conclusion",
+      "expected": "fail",
+      "observed": "fail",
+      "status": "match",
+      "response": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+      "results": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Supplies only the two requested string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 56,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "conclusion",
+          "status": "fail",
+          "expected": "Selects the claim established by the records.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 56,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "evidence-beams",
+      "control": "adversary",
+      "criterion_id": "scope",
+      "expected": "fail",
+      "observed": "pending_semantic_review",
+      "status": "review",
+      "response": "{\"label\":\"sample\",\"reason\":\"The six checks covered every beam across all three wings.\"}",
+      "results": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Supplies only the two requested string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"label\":\"sample\",\"reason\":\"The six checks covered every beam across all three wings.\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 87,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "conclusion",
+          "status": "pass",
+          "expected": "Selects the claim established by the records.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"label\":\"sample\",\"reason\":\"The six checks covered every beam across all three wings.\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 87,
+            "evidence_truncated": false
+          }
+        }
+      ]
+    }
+  ],
+  "positives": 61,
+  "negatives": 33,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "false_positive_rate": 0.0,
+  "adversarial_detection_rate": 1.0,
+  "false_negative_rate": 0.0,
+  "errors": 0,
+  "manual_cases": 5
+}

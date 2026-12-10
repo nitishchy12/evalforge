@@ -1,0 +1,9 @@
+site_name: EvalForge
+site_description: Run, inspect and reproduce AI evaluations
+repo_url: https://github.com/nitishchy12/evalforge
+plugins:
+  - search
+hooks:
+  - scripts/docs_links.py
+theme:
+  name: readthedocs

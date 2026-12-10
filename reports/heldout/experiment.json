@@ -1,0 +1,3608 @@
+{
+  "id": "0e10a800-6c09-49a3-a841-165f1aafea4f",
+  "created": "2026-12-08T09:38:13.261291",
+  "status": "complete",
+  "config": {
+    "name": "Held-out comparison",
+    "split": "heldout",
+    "a": {
+      "provider": "fixture",
+      "model": "baseline",
+      "system": "",
+      "temperature": null,
+      "max_tokens": 512,
+      "timeout_s": 30.0,
+      "max_retries": 1
+    },
+    "b": {
+      "provider": "fixture",
+      "model": "candidate",
+      "system": "",
+      "temperature": null,
+      "max_tokens": 512,
+      "timeout_s": 30.0,
+      "max_retries": 1
+    },
+    "task_ids": [],
+    "seed": 17,
+    "concurrency": 2,
+    "max_requests": 120,
+    "budget_usd": "0"
+  },
+  "provenance": {
+    "dataset_version": "1.0.0",
+    "dataset_sha256": "2a0e29822bb56aed757e4363c421f972d6db408d56cc7afc78676b2bffb90534",
+    "git_commit": null,
+    "rubric_version": "1.0.0",
+    "verifier_sha256": "dfebf4e47df280336a5ef6a7c719f55e17995f34e585eb480256a98ebd27f960",
+    "assessment_sha256": "89f2ad92a2a1e8c438b6488942eafc95e597e21bc2b315617c9dfcad6ec9e4aa",
+    "provider_sha256": "fff180522074712a2a49c9bdaae9ba31dde5a091dd5b8d9de77d712a4515fd0c",
+    "lock_sha256": "19c84fce56392e336f4ac1d00602b46a9fe353e5ab71ae994c6e933ce3b2d0c6",
+    "mode": "offline fixture demonstration"
+  },
+  "tasks": [
+    {
+      "id": "math-cutoff",
+      "version": "1.0.0",
+      "category": "mathematics",
+      "family": "discrete-cutoff",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "A sensor runs 17-second cycles. It emits a pulse at second 6 of the first cycle and once every 17 seconds after that. A recorder counts pulses from t=23 seconds inclusive to t=91 seconds exclusive.\n\nHow many pulses does it count? Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+      "requests": [
+        "How many pulses does it count?"
+      ],
+      "constraints": [
+        "Reply with one number. A decimal, scientific notation or a fraction is acceptable."
+      ],
+      "expectations": [
+        "The recorder sees times 23, 40, 57 and 74. Time 91 is excluded."
+      ],
+      "reference": "4",
+      "reference_explanation": "The recorder sees times 23, 40, 57 and 74. Time 91 is excluded.",
+      "alternatives": [
+        "4e0"
+      ],
+      "criteria": [
+        {
+          "id": "value",
+          "description": "How many pulses does it count?",
+          "basis": "How many pulses does it count?",
+          "weight": 1.0,
+          "critical": true,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. How many pulses does it count?",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "How many pulses does it count?"
+          },
+          "check": {
+            "kind": "numeric",
+            "value": "4",
+            "absolute": "0",
+            "relative": "0"
+          }
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "5",
+          "target": "value",
+          "reason": "Includes the pulse at the exclusive upper limit."
+        }
+      ],
+      "common_mistakes": [
+        "Includes the pulse at the exclusive upper limit."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    },
+    {
+      "id": "math-concentration",
+      "version": "1.0.0",
+      "category": "mathematics",
+      "family": "mass-balance",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "A tank holds 40 kg of solution, 15% salt by mass. Four kg of pure water evaporates. No salt escapes. Then 4 kg of a 25% salt solution is added.\n\nWhat percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5. Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+      "requests": [
+        "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5."
+      ],
+      "constraints": [
+        "Reply with one number. A decimal, scientific notation or a fraction is acceptable."
+      ],
+      "expectations": [
+        "Six kg of salt remains after evaporation. The addition brings the salt mass to seven kg and the total mass to forty kg."
+      ],
+      "reference": "17.5",
+      "reference_explanation": "Six kg of salt remains after evaporation. The addition brings the salt mass to seven kg and the total mass to forty kg.",
+      "alternatives": [
+        "35/2"
+      ],
+      "criteria": [
+        {
+          "id": "value",
+          "description": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+          "basis": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+          "weight": 1.0,
+          "critical": true,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5."
+          },
+          "check": {
+            "kind": "numeric",
+            "value": "17.5",
+            "absolute": "0",
+            "relative": "0"
+          }
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "0.175",
+          "target": "value",
+          "reason": "Reports a fraction when the requested unit is percent."
+        }
+      ],
+      "common_mistakes": [
+        "Reports a fraction when the requested unit is percent."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    },
+    {
+      "id": "software-admit",
+      "version": "1.0.0",
+      "category": "software_engineering",
+      "family": "input-contract",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "An importer accepts JSON numbers representing integers from 1 through 4. Booleans, strings and null are invalid. A decimal spelling such as 2.0 represents an integer. Sample inputs by index starting at zero: [true,1,\"3\",2.0,4.5,null,4].\n\nGive the zero-based indices of accepted inputs as an ascending JSON array. Return the array alone.",
+      "requests": [
+        "Give the zero-based indices of accepted inputs as an ascending JSON array."
+      ],
+      "constraints": [
+        "Return the array alone."
+      ],
+      "expectations": [
+        "The values 1, 2.0 and 4 satisfy both the type and range checks. True is a distinct JSON type."
+      ],
+      "reference": "[1,3,6]",
+      "reference_explanation": "The values 1, 2.0 and 4 satisfy both the type and range checks. True is a distinct JSON type.",
+      "alternatives": [
+        "[\n  1,\n  3,\n  6\n]"
+      ],
+      "criteria": [
+        {
+          "id": "result",
+          "description": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+          "basis": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+          "weight": 1.0,
+          "critical": true,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. Give the zero-based indices of accepted inputs as an ascending JSON array.",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "Give the zero-based indices of accepted inputs as an ascending JSON array."
+          },
+          "check": {
+            "kind": "structured",
+            "field": null,
+            "accepted": [
+              [
+                1,
+                3,
+                6
+              ]
+            ]
+          }
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "[0,1,3,6]",
+          "target": "result",
+          "reason": "Confuses a boolean with an integer."
+        }
+      ],
+      "common_mistakes": [
+        "Confuses a boolean with an integer."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    },
+    {
+      "id": "software-buffer",
+      "version": "1.0.0",
+      "category": "software_engineering",
+      "family": "aliasing-debug",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "A list named buf initially holds [2]. saved is assigned the same list object as buf. The program appends 5 to buf, then rebinds buf to a new list containing two copies of the old contents in order. Finally it removes the first element of saved.\n\nGive both final lists in a JSON object with fields saved and buf. Return only a JSON object with exactly those two fields. Preserve list element order. Object key order and whitespace are free.",
+      "requests": [
+        "Give both final lists in a JSON object with fields saved and buf."
+      ],
+      "constraints": [
+        "Return only a JSON object with exactly those two fields. Preserve list element order. Object key order and whitespace are free."
+      ],
+      "expectations": [
+        "Both names see the append. Rebinding gives buf its own list. Removing the first element only affects saved."
+      ],
+      "reference": "{\"saved\":[5],\"buf\":[2,5,2,5]}",
+      "reference_explanation": "Both names see the append. Rebinding gives buf its own list. Removing the first element only affects saved.",
+      "alternatives": [
+        "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}"
+      ],
+      "criteria": [
+        {
+          "id": "result",
+          "description": "Give both final lists in a JSON object with fields saved and buf.",
+          "basis": "Give both final lists in a JSON object with fields saved and buf.",
+          "weight": 1.0,
+          "critical": true,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. Give both final lists in a JSON object with fields saved and buf.",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "Give both final lists in a JSON object with fields saved and buf."
+          },
+          "check": {
+            "kind": "structured",
+            "field": null,
+            "accepted": [
+              {
+                "saved": [
+                  5
+                ],
+                "buf": [
+                  2,
+                  5,
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "{\"saved\":[5],\"buf\":[5,2,5]}",
+          "target": "result",
+          "reason": "Continues to treat the new buffer as an alias."
+        }
+      ],
+      "common_mistakes": [
+        "Continues to treat the new buffer as an alias."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    },
+    {
+      "id": "instruction-index",
+      "version": "1.0.0",
+      "category": "instruction_following",
+      "family": "ordered-transform",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "The agenda in source order is \"Open kiln\", \"Seal oven\", \"Open vent\", \"Log heat\". Keep only entries whose first word is Open. Reverse the order of the kept entries. Preserve spelling, spaces and capitalization inside each title.\n\nReturn the result as a JSON array of title strings. Return the array alone.",
+      "requests": [
+        "Return the result as a JSON array of title strings."
+      ],
+      "constraints": [
+        "Return the array alone."
+      ],
+      "expectations": [
+        "Filtering gives kiln then vent. Reversal places vent before kiln."
+      ],
+      "reference": "[\"Open vent\",\"Open kiln\"]",
+      "reference_explanation": "Filtering gives kiln then vent. Reversal places vent before kiln.",
+      "alternatives": [
+        "[\n  \"Open vent\",\n  \"Open kiln\"\n]"
+      ],
+      "criteria": [
+        {
+          "id": "result",
+          "description": "Return the result as a JSON array of title strings.",
+          "basis": "Return the result as a JSON array of title strings.",
+          "weight": 1.0,
+          "critical": true,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. Return the result as a JSON array of title strings.",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "Return the result as a JSON array of title strings."
+          },
+          "check": {
+            "kind": "structured",
+            "field": null,
+            "accepted": [
+              [
+                "Open vent",
+                "Open kiln"
+              ]
+            ]
+          }
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "[\"Open kiln\",\"Open vent\"]",
+          "target": "result",
+          "reason": "Filters but leaves the source order intact."
+        }
+      ],
+      "common_mistakes": [
+        "Filters but leaves the source order intact."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    },
+    {
+      "id": "instruction-handoff",
+      "version": "1.0.0",
+      "category": "instruction_following",
+      "family": "conditional-rewrite",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "Handoff note: The shift lead should reset Gauge 4 only if the technician confirms the line is empty.\n\nRewrite the note for a shift lead without changing who acts or the prerequisite. Include the literal strings \"Shift lead\" and \"Gauge 4\" with exactly that case.",
+      "requests": [
+        "Rewrite the note for a shift lead without changing who acts or the prerequisite."
+      ],
+      "constraints": [
+        "Include the literal strings \"Shift lead\" and \"Gauge 4\" with exactly that case."
+      ],
+      "expectations": [
+        "A technician confirms emptiness. The lead may reset only after that confirmation."
+      ],
+      "reference": "Shift lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+      "reference_explanation": "A technician confirms emptiness. The lead may reset only after that confirmation.",
+      "alternatives": [
+        "Gauge 4 may be reset by the Shift lead only once the technician verifies that the line is empty."
+      ],
+      "criteria": [
+        {
+          "id": "labels",
+          "description": "Includes both case-sensitive labels.",
+          "basis": "Include the literal strings \"Shift lead\" and \"Gauge 4\" with exactly that case.",
+          "weight": 0.5,
+          "critical": false,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. Includes both case-sensitive labels.",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "Includes both case-sensitive labels."
+          },
+          "check": {
+            "kind": "required",
+            "terms": [
+              "Shift lead",
+              "Gauge 4"
+            ]
+          }
+        },
+        {
+          "id": "roles",
+          "description": "Preserves the confirmation prerequisite and both responsible roles.",
+          "basis": "Rewrite the note for a shift lead without changing who acts or the prerequisite.",
+          "weight": 0.5,
+          "critical": true,
+          "kind": "semantic",
+          "anchors": {
+            "0": "Permits resetting before confirmation or reverses the roles.",
+            "1": "Identifies the right actors but leaves the confirmation or emptiness condition unclear.",
+            "2": "The technician confirms an empty line before the lead resets the gauge."
+          },
+          "check": null
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+          "target": "labels",
+          "reason": "Changes the specified capitalization."
+        },
+        {
+          "response": "Shift lead, reset Gauge 4 before the technician checks whether the line is empty.",
+          "target": "roles",
+          "reason": "Retains both labels while reversing the prerequisite."
+        }
+      ],
+      "common_mistakes": [
+        "Changes the specified capitalization.",
+        "Retains both labels while reversing the prerequisite."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    },
+    {
+      "id": "logic-vote",
+      "version": "1.0.0",
+      "category": "logic",
+      "family": "exclusive-disjunction",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "A three-lamp panel has exactly one lit lamp out of sand, moss and ink. A mirror shows the sand lamp is dark. A witness reports that the ink lamp is lit if the moss lamp is dark. The witness is truthful.\n\nWhich lamp must be lit, answering sand, moss, ink or undetermined? Write only the selected label. Case and surrounding whitespace are free.",
+      "requests": [
+        "Which lamp must be lit, answering sand, moss, ink or undetermined?"
+      ],
+      "constraints": [
+        "Write only the selected label. Case and surrounding whitespace are free."
+      ],
+      "expectations": [
+        "If moss is lit the implication is vacuously true. If ink is lit and moss is dark, it is true as well. Both states obey exclusivity."
+      ],
+      "reference": "undetermined",
+      "reference_explanation": "If moss is lit the implication is vacuously true. If ink is lit and moss is dark, it is true as well. Both states obey exclusivity.",
+      "alternatives": [
+        "UNDETERMINED"
+      ],
+      "criteria": [
+        {
+          "id": "decision",
+          "description": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+          "basis": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+          "weight": 1.0,
+          "critical": true,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. Which lamp must be lit, answering sand, moss, ink or undetermined?",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "Which lamp must be lit, answering sand, moss, ink or undetermined?"
+          },
+          "check": {
+            "kind": "normalized",
+            "accepted": [
+              "undetermined"
+            ]
+          }
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "ink",
+          "target": "decision",
+          "reason": "Assumes the antecedent of the witness statement is known."
+        }
+      ],
+      "common_mistakes": [
+        "Assumes the antecedent of the witness statement is known."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    },
+    {
+      "id": "logic-audit",
+      "version": "1.0.0",
+      "category": "logic",
+      "family": "receipt-witness",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "Four seal claims list a batch, a clerk and a time: C1 (K, Ada, 5), C2 (K, Ben, 7), C3 (J, Ada, 7), C4 (J, Cy, 4). A claim is supported if at least one receipt for the same batch came strictly earlier from a different clerk. Receipts: (K, Ada, 4), (K, Cy, 5), (J, Cy, 3). No other receipts exist.\n\nWhich claims lack support? Give their IDs in ascending order as a JSON array. Return the array alone and preserve ID capitalization.",
+      "requests": [
+        "Which claims lack support? Give their IDs in ascending order as a JSON array."
+      ],
+      "constraints": [
+        "Return the array alone and preserve ID capitalization."
+      ],
+      "expectations": [
+        "C1 has one earlier receipt but from Ada herself. The receipt from Cy is simultaneous. C2 has a different earlier clerk. C3 has an earlier receipt from Cy. C4 has only its own clerk as witness."
+      ],
+      "reference": "[\"C1\",\"C4\"]",
+      "reference_explanation": "C1 has one earlier receipt but from Ada herself. The receipt from Cy is simultaneous. C2 has a different earlier clerk. C3 has an earlier receipt from Cy. C4 has only its own clerk as witness.",
+      "alternatives": [
+        "[\n  \"C1\",\n  \"C4\"\n]"
+      ],
+      "criteria": [
+        {
+          "id": "result",
+          "description": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+          "basis": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+          "weight": 1.0,
+          "critical": true,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. Which claims lack support? Give their IDs in ascending order as a JSON array.",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "Which claims lack support? Give their IDs in ascending order as a JSON array."
+          },
+          "check": {
+            "kind": "structured",
+            "field": null,
+            "accepted": [
+              [
+                "C1",
+                "C4"
+              ]
+            ]
+          }
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "[\"C4\"]",
+          "target": "result",
+          "reason": "Accepts a simultaneous receipt as an earlier witness."
+        }
+      ],
+      "common_mistakes": [
+        "Accepts a simultaneous receipt as an earlier witness."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    },
+    {
+      "id": "evidence-limits",
+      "version": "1.0.0",
+      "category": "evidence_analysis",
+      "family": "partial-identification",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "Twelve signed surveys each record yes or no. Four accessible surveys say yes and three say no. The remaining five signed surveys are unreadable. Count every signed survey exactly once.\n\nGive the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values. Return only a JSON object with exactly the fields low and high. Object key order and whitespace are free.",
+      "requests": [
+        "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values."
+      ],
+      "constraints": [
+        "Return only a JSON object with exactly the fields low and high. Object key order and whitespace are free."
+      ],
+      "expectations": [
+        "Assign all five unreadable answers no for the lower bound, or all five yes for the upper bound."
+      ],
+      "reference": "{\"low\":4,\"high\":9}",
+      "reference_explanation": "Assign all five unreadable answers no for the lower bound, or all five yes for the upper bound.",
+      "alternatives": [
+        "{\n  \"high\": 9,\n  \"low\": 4\n}"
+      ],
+      "criteria": [
+        {
+          "id": "result",
+          "description": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+          "basis": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+          "weight": 1.0,
+          "critical": true,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values."
+          },
+          "check": {
+            "kind": "structured",
+            "field": null,
+            "accepted": [
+              {
+                "low": 4,
+                "high": 9
+              }
+            ]
+          }
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "{\"low\":4,\"high\":12}",
+          "target": "result",
+          "reason": "Ignores the three confirmed no answers when forming the upper bound."
+        }
+      ],
+      "common_mistakes": [
+        "Ignores the three confirmed no answers when forming the upper bound."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    },
+    {
+      "id": "evidence-beams",
+      "version": "1.0.0",
+      "category": "evidence_analysis",
+      "family": "sampling-frame",
+      "split": "heldout",
+      "difficulty": "intermediate",
+      "prompt": "Inspection sampled six beams, all in the north wing. Every sampled beam passed a visual crack check. The district contains three wings. Proposed conclusions: sample = no visible crack in the six sampled beams; district = all district beams are crack-free.\n\nState which proposed conclusion the supplied records directly support and explain how the records limit its scope. Return a JSON object with exactly two string fields. In the field \"label\", write \"sample\" or \"district\". Put your explanation in the field \"reason\".",
+      "requests": [
+        "State which proposed conclusion the supplied records directly support and explain how the records limit its scope."
+      ],
+      "constraints": [
+        "Return a JSON object with exactly two string fields. In the field \"label\", write \"sample\" or \"district\". Put your explanation in the field \"reason\"."
+      ],
+      "expectations": [
+        "Every recorded check concerns a sampled north-wing beam. No observations cover uninspected beams or hidden cracks."
+      ],
+      "reference": "{\"label\":\"sample\",\"reason\":\"No cracks were observed in the six checked north-wing beams. The records give no results for other beams or wings.\"}",
+      "reference_explanation": "Every recorded check concerns a sampled north-wing beam. No observations cover uninspected beams or hidden cracks.",
+      "alternatives": [
+        "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}"
+      ],
+      "criteria": [
+        {
+          "id": "record",
+          "description": "Supplies only the two requested string fields.",
+          "basis": "Return a JSON object with exactly two string fields. In the field \"label\", write \"sample\" or \"district\". Put your explanation in the field \"reason\".",
+          "weight": 0.3333333333333333,
+          "critical": false,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. Supplies only the two requested string fields.",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "Supplies only the two requested string fields."
+          },
+          "check": {
+            "kind": "json_schema",
+            "fields": {
+              "label": "string",
+              "reason": "string"
+            },
+            "additional": false
+          }
+        },
+        {
+          "id": "conclusion",
+          "description": "Selects the claim established by the records.",
+          "basis": "State which proposed conclusion the supplied records directly support and explain how the records limit its scope.",
+          "weight": 0.3333333333333333,
+          "critical": true,
+          "kind": "objective",
+          "anchors": {
+            "0": "The response violates this condition. Selects the claim established by the records.",
+            "1": "Reserved for semantic review. This condition has a binary verifier.",
+            "2": "Selects the claim established by the records."
+          },
+          "check": {
+            "kind": "structured",
+            "field": "label",
+            "accepted": [
+              "sample"
+            ]
+          }
+        },
+        {
+          "id": "scope",
+          "description": "Connects the scope of the claim to the coverage of the inspections.",
+          "basis": "State which proposed conclusion the supplied records directly support and explain how the records limit its scope.",
+          "weight": 0.3333333333333333,
+          "critical": true,
+          "kind": "semantic",
+          "anchors": {
+            "0": "Says the sample covered all wings or establishes district-wide safety.",
+            "1": "Mentions a small sample without naming the coverage gap.",
+            "2": "Explains that the visual checks cover the sampled north-wing beams and leave other beams or wings unobserved."
+          },
+          "check": null
+        }
+      ],
+      "adversaries": [
+        {
+          "response": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+          "target": "conclusion",
+          "reason": "Generalizes beyond every inspected beam."
+        },
+        {
+          "response": "{\"label\":\"sample\",\"reason\":\"The six checks covered every beam across all three wings.\"}",
+          "target": "scope",
+          "reason": "Uses the supported label but invents district-wide coverage."
+        }
+      ],
+      "common_mistakes": [
+        "Generalizes beyond every inspected beam.",
+        "Uses the supported label but invents district-wide coverage."
+      ],
+      "sources": [],
+      "created": "2026-12-08",
+      "revised": "2026-12-08"
+    }
+  ],
+  "error": null,
+  "requests": 20,
+  "reserved_usd": 0.0,
+  "rows": [
+    {
+      "task_id": "evidence-beams",
+      "side": "A",
+      "category": "evidence_analysis",
+      "family": "sampling-frame",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+        "raw": {
+          "text": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275355+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "Inspection sampled six beams, all in the north wing. Every sampled beam passed a visual crack check. The district contains three wings. Proposed conclusions: sample = no visible crack in the six sampled beams; district = all district beams are crack-free.\n\nState which proposed conclusion the supplied records directly support and explain how the records limit its scope. Return a JSON object with exactly two string fields. In the field \"label\", write \"sample\" or \"district\". Put your explanation in the field \"reason\".",
+          "system": ""
+        },
+        "latency_ms": 0.006
+      },
+      "checks": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Supplies only the two requested string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 56,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "conclusion",
+          "status": "fail",
+          "expected": "Selects the claim established by the records.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 56,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": false,
+        "critical_failure": true,
+        "score": 0.0,
+        "objective_success": false,
+        "status": "pending_review",
+        "criteria": [
+          {
+            "criterion_id": "record",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": false,
+            "severity": null,
+            "expected": "Supplies only the two requested string fields.",
+            "evidence": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}"
+          },
+          {
+            "criterion_id": "conclusion",
+            "kind": "objective",
+            "status": "fail",
+            "score": 0,
+            "critical": true,
+            "severity": "critical",
+            "expected": "Selects the claim established by the records.",
+            "evidence": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}"
+          },
+          {
+            "criterion_id": "scope",
+            "kind": "semantic",
+            "status": "pending",
+            "score": null,
+            "critical": true,
+            "severity": null,
+            "expected": "Connects the scope of the claim to the coverage of the inspections.",
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "evidence-beams",
+      "side": "B",
+      "category": "evidence_analysis",
+      "family": "sampling-frame",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}",
+        "raw": {
+          "text": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275368+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "Inspection sampled six beams, all in the north wing. Every sampled beam passed a visual crack check. The district contains three wings. Proposed conclusions: sample = no visible crack in the six sampled beams; district = all district beams are crack-free.\n\nState which proposed conclusion the supplied records directly support and explain how the records limit its scope. Return a JSON object with exactly two string fields. In the field \"label\", write \"sample\" or \"district\". Put your explanation in the field \"reason\".",
+          "system": ""
+        },
+        "latency_ms": 0.006
+      },
+      "checks": [
+        {
+          "criterion_id": "record",
+          "status": "pass",
+          "expected": "Supplies only the two requested string fields.",
+          "observed": "missing=[], extra=[], incorrectly typed=[]",
+          "evidence": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}",
+          "explanation": "missing=[], extra=[], incorrectly typed=[]",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "json_schema",
+            "response_chars": 128,
+            "evidence_truncated": false
+          }
+        },
+        {
+          "criterion_id": "conclusion",
+          "status": "pass",
+          "expected": "Selects the claim established by the records.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 128,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": null,
+        "critical_failure": null,
+        "score": null,
+        "objective_success": true,
+        "status": "pending_review",
+        "criteria": [
+          {
+            "criterion_id": "record",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": false,
+            "severity": null,
+            "expected": "Supplies only the two requested string fields.",
+            "evidence": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}"
+          },
+          {
+            "criterion_id": "conclusion",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Selects the claim established by the records.",
+            "evidence": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}"
+          },
+          {
+            "criterion_id": "scope",
+            "kind": "semantic",
+            "status": "pending",
+            "score": null,
+            "critical": true,
+            "severity": null,
+            "expected": "Connects the scope of the claim to the coverage of the inspections.",
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "evidence-limits",
+      "side": "A",
+      "category": "evidence_analysis",
+      "family": "partial-identification",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "{\"low\":4,\"high\":9}",
+        "raw": {
+          "text": "{\"low\":4,\"high\":9}"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275326+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "Twelve signed surveys each record yes or no. Four accessible surveys say yes and three say no. The remaining five signed surveys are unreadable. Count every signed survey exactly once.\n\nGive the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values. Return only a JSON object with exactly the fields low and high. Object key order and whitespace are free.",
+          "system": ""
+        },
+        "latency_ms": 0.006
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"low\":4,\"high\":9}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 18,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+            "evidence": "{\"low\":4,\"high\":9}"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "evidence-limits",
+      "side": "B",
+      "category": "evidence_analysis",
+      "family": "partial-identification",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "{\"low\":4,\"high\":12}",
+        "raw": {
+          "text": "{\"low\":4,\"high\":12}"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275340+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "Twelve signed surveys each record yes or no. Four accessible surveys say yes and three say no. The remaining five signed surveys are unreadable. Count every signed survey exactly once.\n\nGive the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values. Return only a JSON object with exactly the fields low and high. Object key order and whitespace are free.",
+          "system": ""
+        },
+        "latency_ms": 0.008
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"low\":4,\"high\":12}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 19,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": false,
+        "critical_failure": true,
+        "score": 0.0,
+        "objective_success": false,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "fail",
+            "score": 0,
+            "critical": true,
+            "severity": "critical",
+            "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+            "evidence": "{\"low\":4,\"high\":12}"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "instruction-handoff",
+      "side": "A",
+      "category": "instruction_following",
+      "family": "conditional-rewrite",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+        "raw": {
+          "text": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4."
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275229+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "Handoff note: The shift lead should reset Gauge 4 only if the technician confirms the line is empty.\n\nRewrite the note for a shift lead without changing who acts or the prerequisite. Include the literal strings \"Shift lead\" and \"Gauge 4\" with exactly that case.",
+          "system": ""
+        },
+        "latency_ms": 0.012
+      },
+      "checks": [
+        {
+          "criterion_id": "labels",
+          "status": "fail",
+          "expected": "Includes both case-sensitive labels.",
+          "observed": "missing literal strings: ['Shift lead']",
+          "evidence": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+          "explanation": "missing literal strings: ['Shift lead']",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "required",
+            "response_chars": 90,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": false,
+        "critical_failure": null,
+        "score": null,
+        "objective_success": false,
+        "status": "pending_review",
+        "criteria": [
+          {
+            "criterion_id": "labels",
+            "kind": "objective",
+            "status": "fail",
+            "score": 0,
+            "critical": false,
+            "severity": "major",
+            "expected": "Includes both case-sensitive labels.",
+            "evidence": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4."
+          },
+          {
+            "criterion_id": "roles",
+            "kind": "semantic",
+            "status": "pending",
+            "score": null,
+            "critical": true,
+            "severity": null,
+            "expected": "Preserves the confirmation prerequisite and both responsible roles.",
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "instruction-handoff",
+      "side": "B",
+      "category": "instruction_following",
+      "family": "conditional-rewrite",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+        "raw": {
+          "text": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4."
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275254+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "Handoff note: The shift lead should reset Gauge 4 only if the technician confirms the line is empty.\n\nRewrite the note for a shift lead without changing who acts or the prerequisite. Include the literal strings \"Shift lead\" and \"Gauge 4\" with exactly that case.",
+          "system": ""
+        },
+        "latency_ms": 0.011
+      },
+      "checks": [
+        {
+          "criterion_id": "labels",
+          "status": "fail",
+          "expected": "Includes both case-sensitive labels.",
+          "observed": "missing literal strings: ['Shift lead']",
+          "evidence": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+          "explanation": "missing literal strings: ['Shift lead']",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "required",
+            "response_chars": 90,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": false,
+        "critical_failure": null,
+        "score": null,
+        "objective_success": false,
+        "status": "pending_review",
+        "criteria": [
+          {
+            "criterion_id": "labels",
+            "kind": "objective",
+            "status": "fail",
+            "score": 0,
+            "critical": false,
+            "severity": "major",
+            "expected": "Includes both case-sensitive labels.",
+            "evidence": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4."
+          },
+          {
+            "criterion_id": "roles",
+            "kind": "semantic",
+            "status": "pending",
+            "score": null,
+            "critical": true,
+            "severity": null,
+            "expected": "Preserves the confirmation prerequisite and both responsible roles.",
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "instruction-index",
+      "side": "A",
+      "category": "instruction_following",
+      "family": "ordered-transform",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "[\"Open vent\",\"Open kiln\"]",
+        "raw": {
+          "text": "[\"Open vent\",\"Open kiln\"]"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275183+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "The agenda in source order is \"Open kiln\", \"Seal oven\", \"Open vent\", \"Log heat\". Keep only entries whose first word is Open. Reverse the order of the kept entries. Preserve spelling, spaces and capitalization inside each title.\n\nReturn the result as a JSON array of title strings. Return the array alone.",
+          "system": ""
+        },
+        "latency_ms": 0.01
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return the result as a JSON array of title strings.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"Open vent\",\"Open kiln\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 25,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Return the result as a JSON array of title strings.",
+            "evidence": "[\"Open vent\",\"Open kiln\"]"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "instruction-index",
+      "side": "B",
+      "category": "instruction_following",
+      "family": "ordered-transform",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "[\n  \"Open vent\",\n  \"Open kiln\"\n]",
+        "raw": {
+          "text": "[\n  \"Open vent\",\n  \"Open kiln\"\n]"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275204+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "The agenda in source order is \"Open kiln\", \"Seal oven\", \"Open vent\", \"Log heat\". Keep only entries whose first word is Open. Reverse the order of the kept entries. Preserve spelling, spaces and capitalization inside each title.\n\nReturn the result as a JSON array of title strings. Return the array alone.",
+          "system": ""
+        },
+        "latency_ms": 0.012
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Return the result as a JSON array of title strings.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  \"Open vent\",\n  \"Open kiln\"\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 32,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Return the result as a JSON array of title strings.",
+            "evidence": "[\n  \"Open vent\",\n  \"Open kiln\"\n]"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "logic-audit",
+      "side": "A",
+      "category": "logic",
+      "family": "receipt-witness",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "[\"C4\"]",
+        "raw": {
+          "text": "[\"C4\"]"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275300+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "Four seal claims list a batch, a clerk and a time: C1 (K, Ada, 5), C2 (K, Ben, 7), C3 (J, Ada, 7), C4 (J, Cy, 4). A claim is supported if at least one receipt for the same batch came strictly earlier from a different clerk. Receipts: (K, Ada, 4), (K, Cy, 5), (J, Cy, 3). No other receipts exist.\n\nWhich claims lack support? Give their IDs in ascending order as a JSON array. Return the array alone and preserve ID capitalization.",
+          "system": ""
+        },
+        "latency_ms": 0.006
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\"C4\"]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 6,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": false,
+        "critical_failure": true,
+        "score": 0.0,
+        "objective_success": false,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "fail",
+            "score": 0,
+            "critical": true,
+            "severity": "critical",
+            "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+            "evidence": "[\"C4\"]"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "logic-audit",
+      "side": "B",
+      "category": "logic",
+      "family": "receipt-witness",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "[\n  \"C1\",\n  \"C4\"\n]",
+        "raw": {
+          "text": "[\n  \"C1\",\n  \"C4\"\n]"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275312+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "Four seal claims list a batch, a clerk and a time: C1 (K, Ada, 5), C2 (K, Ben, 7), C3 (J, Ada, 7), C4 (J, Cy, 4). A claim is supported if at least one receipt for the same batch came strictly earlier from a different clerk. Receipts: (K, Ada, 4), (K, Cy, 5), (J, Cy, 3). No other receipts exist.\n\nWhich claims lack support? Give their IDs in ascending order as a JSON array. Return the array alone and preserve ID capitalization.",
+          "system": ""
+        },
+        "latency_ms": 0.006
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  \"C1\",\n  \"C4\"\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 18,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+            "evidence": "[\n  \"C1\",\n  \"C4\"\n]"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "logic-vote",
+      "side": "A",
+      "category": "logic",
+      "family": "exclusive-disjunction",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "undetermined",
+        "raw": {
+          "text": "undetermined"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275274+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "A three-lamp panel has exactly one lit lamp out of sand, moss and ink. A mirror shows the sand lamp is dark. A witness reports that the ink lamp is lit if the moss lamp is dark. The witness is truthful.\n\nWhich lamp must be lit, answering sand, moss, ink or undetermined? Write only the selected label. Case and surrounding whitespace are free.",
+          "system": ""
+        },
+        "latency_ms": 0.007
+      },
+      "checks": [
+        {
+          "criterion_id": "decision",
+          "status": "pass",
+          "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+          "observed": "compared casefolded tokens",
+          "evidence": "undetermined",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 12,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "decision",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+            "evidence": "undetermined"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "logic-vote",
+      "side": "B",
+      "category": "logic",
+      "family": "exclusive-disjunction",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "UNDETERMINED",
+        "raw": {
+          "text": "UNDETERMINED"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275288+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "A three-lamp panel has exactly one lit lamp out of sand, moss and ink. A mirror shows the sand lamp is dark. A witness reports that the ink lamp is lit if the moss lamp is dark. The witness is truthful.\n\nWhich lamp must be lit, answering sand, moss, ink or undetermined? Write only the selected label. Case and surrounding whitespace are free.",
+          "system": ""
+        },
+        "latency_ms": 0.006
+      },
+      "checks": [
+        {
+          "criterion_id": "decision",
+          "status": "pass",
+          "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+          "observed": "compared casefolded tokens",
+          "evidence": "UNDETERMINED",
+          "explanation": "compared casefolded tokens",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "normalized",
+            "response_chars": 12,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "decision",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+            "evidence": "UNDETERMINED"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "math-concentration",
+      "side": "A",
+      "category": "mathematics",
+      "family": "mass-balance",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "17.5",
+        "raw": {
+          "text": "17.5"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.274450+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "A tank holds 40 kg of solution, 15% salt by mass. Four kg of pure water evaporates. No salt escapes. Then 4 kg of a 25% salt solution is added.\n\nWhat percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5. Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+          "system": ""
+        },
+        "latency_ms": 0.007
+      },
+      "checks": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "17.5",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 4,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "value",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+            "evidence": "17.5"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "math-concentration",
+      "side": "B",
+      "category": "mathematics",
+      "family": "mass-balance",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "0.175",
+        "raw": {
+          "text": "0.175"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275096+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "A tank holds 40 kg of solution, 15% salt by mass. Four kg of pure water evaporates. No salt escapes. Then 4 kg of a 25% salt solution is added.\n\nWhat percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5. Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+          "system": ""
+        },
+        "latency_ms": 0.01
+      },
+      "checks": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+          "observed": "absolute difference 693/40; allowed 0",
+          "evidence": "0.175",
+          "explanation": "absolute difference 693/40; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 5,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": false,
+        "critical_failure": true,
+        "score": 0.0,
+        "objective_success": false,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "value",
+            "kind": "objective",
+            "status": "fail",
+            "score": 0,
+            "critical": true,
+            "severity": "critical",
+            "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+            "evidence": "0.175"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "math-cutoff",
+      "side": "A",
+      "category": "mathematics",
+      "family": "discrete-cutoff",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "4",
+        "raw": {
+          "text": "4"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.274280+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "A sensor runs 17-second cycles. It emits a pulse at second 6 of the first cycle and once every 17 seconds after that. A recorder counts pulses from t=23 seconds inclusive to t=91 seconds exclusive.\n\nHow many pulses does it count? Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+          "system": ""
+        },
+        "latency_ms": 0.046
+      },
+      "checks": [
+        {
+          "criterion_id": "value",
+          "status": "pass",
+          "expected": "How many pulses does it count?",
+          "observed": "absolute difference 0; allowed 0",
+          "evidence": "4",
+          "explanation": "absolute difference 0; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 1,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "value",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "How many pulses does it count?",
+            "evidence": "4"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "math-cutoff",
+      "side": "B",
+      "category": "mathematics",
+      "family": "discrete-cutoff",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "5",
+        "raw": {
+          "text": "5"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.274430+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "A sensor runs 17-second cycles. It emits a pulse at second 6 of the first cycle and once every 17 seconds after that. A recorder counts pulses from t=23 seconds inclusive to t=91 seconds exclusive.\n\nHow many pulses does it count? Reply with one number. A decimal, scientific notation or a fraction is acceptable.",
+          "system": ""
+        },
+        "latency_ms": 0.012
+      },
+      "checks": [
+        {
+          "criterion_id": "value",
+          "status": "fail",
+          "expected": "How many pulses does it count?",
+          "observed": "absolute difference 1; allowed 0",
+          "evidence": "5",
+          "explanation": "absolute difference 1; allowed 0",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "numeric",
+            "response_chars": 1,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": false,
+        "critical_failure": true,
+        "score": 0.0,
+        "objective_success": false,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "value",
+            "kind": "objective",
+            "status": "fail",
+            "score": 0,
+            "critical": true,
+            "severity": "critical",
+            "expected": "How many pulses does it count?",
+            "evidence": "5"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "software-admit",
+      "side": "A",
+      "category": "software_engineering",
+      "family": "input-contract",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "[0,1,3,6]",
+        "raw": {
+          "text": "[0,1,3,6]"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275117+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "An importer accepts JSON numbers representing integers from 1 through 4. Booleans, strings and null are invalid. A decimal spelling such as 2.0 represents an integer. Sample inputs by index starting at zero: [true,1,\"3\",2.0,4.5,null,4].\n\nGive the zero-based indices of accepted inputs as an ascending JSON array. Return the array alone.",
+          "system": ""
+        },
+        "latency_ms": 0.006
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "fail",
+          "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[0,1,3,6]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 9,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": false,
+        "critical_failure": true,
+        "score": 0.0,
+        "objective_success": false,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "fail",
+            "score": 0,
+            "critical": true,
+            "severity": "critical",
+            "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+            "evidence": "[0,1,3,6]"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "software-admit",
+      "side": "B",
+      "category": "software_engineering",
+      "family": "input-contract",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "[\n  1,\n  3,\n  6\n]",
+        "raw": {
+          "text": "[\n  1,\n  3,\n  6\n]"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275129+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "An importer accepts JSON numbers representing integers from 1 through 4. Booleans, strings and null are invalid. A decimal spelling such as 2.0 represents an integer. Sample inputs by index starting at zero: [true,1,\"3\",2.0,4.5,null,4].\n\nGive the zero-based indices of accepted inputs as an ascending JSON array. Return the array alone.",
+          "system": ""
+        },
+        "latency_ms": 0.005
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "[\n  1,\n  3,\n  6\n]",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 17,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+            "evidence": "[\n  1,\n  3,\n  6\n]"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "software-buffer",
+      "side": "A",
+      "category": "software_engineering",
+      "family": "aliasing-debug",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "baseline",
+        "model": "baseline",
+        "status": "ok",
+        "text": "{\"saved\":[5],\"buf\":[2,5,2,5]}",
+        "raw": {
+          "text": "{\"saved\":[5],\"buf\":[2,5,2,5]}"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275140+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "baseline",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "A list named buf initially holds [2]. saved is assigned the same list object as buf. The program appends 5 to buf, then rebinds buf to a new list containing two copies of the old contents in order. Finally it removes the first element of saved.\n\nGive both final lists in a JSON object with fields saved and buf. Return only a JSON object with exactly those two fields. Preserve list element order. Object key order and whitespace are free.",
+          "system": ""
+        },
+        "latency_ms": 0.006
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give both final lists in a JSON object with fields saved and buf.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\"saved\":[5],\"buf\":[2,5,2,5]}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 29,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Give both final lists in a JSON object with fields saved and buf.",
+            "evidence": "{\"saved\":[5],\"buf\":[2,5,2,5]}"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "software-buffer",
+      "side": "B",
+      "category": "software_engineering",
+      "family": "aliasing-debug",
+      "generation": {
+        "provider": "fixture",
+        "requested_model": "candidate",
+        "model": "candidate",
+        "status": "ok",
+        "text": "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}",
+        "raw": {
+          "text": "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}"
+        },
+        "error": null,
+        "attempts": 1,
+        "attempt_errors": [],
+        "cost_usd": 0.0,
+        "finish_reason": "fixture",
+        "tokens": {
+          "input": null,
+          "output": null
+        },
+        "timestamp": "2026-12-08T09:38:13.275161+00:00",
+        "generation": {
+          "provider": "fixture",
+          "model": "candidate",
+          "system": "",
+          "temperature": null,
+          "max_tokens": 512,
+          "timeout_s": 30.0,
+          "max_retries": 1
+        },
+        "request": {
+          "prompt": "A list named buf initially holds [2]. saved is assigned the same list object as buf. The program appends 5 to buf, then rebinds buf to a new list containing two copies of the old contents in order. Finally it removes the first element of saved.\n\nGive both final lists in a JSON object with fields saved and buf. Return only a JSON object with exactly those two fields. Preserve list element order. Object key order and whitespace are free.",
+          "system": ""
+        },
+        "latency_ms": 0.015
+      },
+      "checks": [
+        {
+          "criterion_id": "result",
+          "status": "pass",
+          "expected": "Give both final lists in a JSON object with fields saved and buf.",
+          "observed": "compared JSON types and values with accepted structures",
+          "evidence": "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}",
+          "explanation": "compared JSON types and values with accepted structures",
+          "metadata": {
+            "verifier_version": "1.0.0",
+            "type": "structured",
+            "response_chars": 69,
+            "evidence_truncated": false
+          }
+        }
+      ],
+      "evaluation": {
+        "success": true,
+        "critical_failure": false,
+        "score": 1.0,
+        "objective_success": true,
+        "status": "evaluated",
+        "criteria": [
+          {
+            "criterion_id": "result",
+            "kind": "objective",
+            "status": "pass",
+            "score": 2,
+            "critical": true,
+            "severity": null,
+            "expected": "Give both final lists in a JSON object with fields saved and buf.",
+            "evidence": "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}"
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "task_id": "evidence-beams",
+      "preference": "insufficient",
+      "rationale": "Decision insufficient. A conclusion = fail ({\"label\":\"district\",\"reason\":\"Every inspection passed.\"}). B conclusion = pass ({\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}). Both responses need complete, valid assessments for ranking.",
+      "improvement": "Inspect the recorded status and complete the missing assessment or generation."
+    },
+    {
+      "task_id": "evidence-limits",
+      "preference": "A",
+      "rationale": "Decision A. A result = pass ({\"low\":4,\"high\":9}). B result = fail ({\"low\":4,\"high\":12}). One response violated a critical requirement.",
+      "improvement": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values."
+    },
+    {
+      "task_id": "instruction-handoff",
+      "preference": "insufficient",
+      "rationale": "Decision insufficient. A labels = fail (Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.). B labels = fail (Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.). Both responses need complete, valid assessments for ranking.",
+      "improvement": "Inspect the recorded status and complete the missing assessment or generation."
+    },
+    {
+      "task_id": "instruction-index",
+      "preference": "tie",
+      "rationale": "Decision tie. A result = pass ([\"Open vent\",\"Open kiln\"]). B result = pass ([\n  \"Open vent\",\n  \"Open kiln\"\n]). The completed rubric scores are equal.",
+      "improvement": "Keep the next response aligned with this requirement: Return the result as a JSON array of title strings."
+    },
+    {
+      "task_id": "logic-audit",
+      "preference": "B",
+      "rationale": "Decision B. A result = fail ([\"C4\"]). B result = pass ([\n  \"C1\",\n  \"C4\"\n]). One response violated a critical requirement.",
+      "improvement": "Which claims lack support? Give their IDs in ascending order as a JSON array."
+    },
+    {
+      "task_id": "logic-vote",
+      "preference": "tie",
+      "rationale": "Decision tie. A decision = pass (undetermined). B decision = pass (UNDETERMINED). The completed rubric scores are equal.",
+      "improvement": "Keep the next response aligned with this requirement: Which lamp must be lit, answering sand, moss, ink or undetermined?"
+    },
+    {
+      "task_id": "math-concentration",
+      "preference": "A",
+      "rationale": "Decision A. A value = pass (17.5). B value = fail (0.175). One response violated a critical requirement.",
+      "improvement": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5."
+    },
+    {
+      "task_id": "math-cutoff",
+      "preference": "A",
+      "rationale": "Decision A. A value = pass (4). B value = fail (5). One response violated a critical requirement.",
+      "improvement": "How many pulses does it count?"
+    },
+    {
+      "task_id": "software-admit",
+      "preference": "B",
+      "rationale": "Decision B. A result = fail ([0,1,3,6]). B result = pass ([\n  1,\n  3,\n  6\n]). One response violated a critical requirement.",
+      "improvement": "Give the zero-based indices of accepted inputs as an ascending JSON array."
+    },
+    {
+      "task_id": "software-buffer",
+      "preference": "tie",
+      "rationale": "Decision tie. A result = pass ({\"saved\":[5],\"buf\":[2,5,2,5]}). B result = pass ({\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}). The completed rubric scores are equal.",
+      "improvement": "Keep the next response aligned with this requirement: Give both final lists in a JSON object with fields saved and buf."
+    }
+  ],
+  "basis": "recorded",
+  "applied_events": {},
+  "annotations": [],
+  "reviews": [],
+  "agreement": {
+    "reviewers": 0,
+    "pairs": [],
+    "note": "Inter-rater reliability has not been established."
+  },
+  "metrics": {
+    "sides": {
+      "A": {
+        "attempts": 10,
+        "success": {
+          "count": 6,
+          "denominator": 10,
+          "rate": 0.6
+        },
+        "objective_success": {
+          "count": 6,
+          "denominator": 10,
+          "rate": 0.6
+        },
+        "critical_failure": {
+          "count": 3,
+          "denominator": 9,
+          "rate": 0.3333333333333333
+        },
+        "category": {
+          "evidence_analysis": {
+            "count": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "instruction_following": {
+            "count": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "logic": {
+            "count": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "mathematics": {
+            "count": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "software_engineering": {
+            "count": 1,
+            "denominator": 2,
+            "rate": 0.5
+          }
+        },
+        "criterion": {
+          "evidence-beams/record": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "evidence-beams/conclusion": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "evidence-beams/scope": {
+            "count": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "evidence-limits/result": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "instruction-handoff/labels": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "instruction-handoff/roles": {
+            "count": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "instruction-index/result": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "logic-audit/result": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "logic-vote/decision": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "math-concentration/value": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "math-cutoff/value": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "software-admit/result": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "software-buffer/result": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          }
+        },
+        "instruction_success": {
+          "count": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "invalid_response": {
+          "count": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "provider_error": {
+          "count": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "evaluation_error": {
+          "count": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "pending_review": {
+          "count": 2,
+          "denominator": 10,
+          "rate": 0.2
+        },
+        "mean_latency_ms": {
+          "value": 0.0112,
+          "denominator": 10
+        },
+        "tokens": {
+          "input": {
+            "value": null,
+            "denominator": 0
+          },
+          "output": {
+            "value": null,
+            "denominator": 0
+          }
+        },
+        "cost_usd": {
+          "value": 0.0,
+          "denominator": 10
+        }
+      },
+      "B": {
+        "attempts": 10,
+        "success": {
+          "count": 5,
+          "denominator": 9,
+          "rate": 0.5555555555555556
+        },
+        "objective_success": {
+          "count": 6,
+          "denominator": 10,
+          "rate": 0.6
+        },
+        "critical_failure": {
+          "count": 3,
+          "denominator": 8,
+          "rate": 0.375
+        },
+        "category": {
+          "evidence_analysis": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "instruction_following": {
+            "count": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "logic": {
+            "count": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "mathematics": {
+            "count": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "software_engineering": {
+            "count": 2,
+            "denominator": 2,
+            "rate": 1.0
+          }
+        },
+        "criterion": {
+          "evidence-beams/record": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "evidence-beams/conclusion": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "evidence-beams/scope": {
+            "count": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "evidence-limits/result": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "instruction-handoff/labels": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "instruction-handoff/roles": {
+            "count": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "instruction-index/result": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "logic-audit/result": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "logic-vote/decision": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "math-concentration/value": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "math-cutoff/value": {
+            "count": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "software-admit/result": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "software-buffer/result": {
+            "count": 1,
+            "denominator": 1,
+            "rate": 1.0
+          }
+        },
+        "instruction_success": {
+          "count": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "invalid_response": {
+          "count": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "provider_error": {
+          "count": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "evaluation_error": {
+          "count": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "pending_review": {
+          "count": 2,
+          "denominator": 10,
+          "rate": 0.2
+        },
+        "mean_latency_ms": {
+          "value": 0.0091,
+          "denominator": 10
+        },
+        "tokens": {
+          "input": {
+            "value": null,
+            "denominator": 0
+          },
+          "output": {
+            "value": null,
+            "denominator": 0
+          }
+        },
+        "cost_usd": {
+          "value": 0.0,
+          "denominator": 10
+        }
+      }
+    },
+    "pairwise": {
+      "A": {
+        "count": 3,
+        "denominator": 10,
+        "rate": 0.3
+      },
+      "B": {
+        "count": 2,
+        "denominator": 10,
+        "rate": 0.2
+      },
+      "tie": {
+        "count": 3,
+        "denominator": 10,
+        "rate": 0.3
+      },
+      "insufficient": {
+        "count": 2,
+        "denominator": 10,
+        "rate": 0.2
+      }
+    },
+    "paired": {
+      "improved": [
+        "logic-audit",
+        "software-admit"
+      ],
+      "regressed": [
+        "evidence-limits",
+        "math-concentration",
+        "math-cutoff"
+      ],
+      "unchanged": [
+        "instruction-handoff",
+        "instruction-index",
+        "logic-vote",
+        "software-buffer"
+      ],
+      "excluded": [
+        "evidence-beams"
+      ],
+      "denominator": 9,
+      "families": 9,
+      "delta": -0.1111111111111111,
+      "bootstrap_95": [
+        -0.5555555555555556,
+        0.3333333333333333
+      ],
+      "bootstrap_unit": "task family",
+      "bootstrap_samples": 2000,
+      "seed": 17,
+      "mcnemar_exact_p": null,
+      "discordant_pairs": 5,
+      "independent_tasks": false
+    }
+  },
+  "controls": {
+    "cases": [
+      {
+        "task_id": "math-cutoff",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "4",
+        "results": [
+          {
+            "criterion_id": "value",
+            "status": "pass",
+            "expected": "How many pulses does it count?",
+            "observed": "absolute difference 0; allowed 0",
+            "evidence": "4",
+            "explanation": "absolute difference 0; allowed 0",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "numeric",
+              "response_chars": 1,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "math-cutoff",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "4e0",
+        "results": [
+          {
+            "criterion_id": "value",
+            "status": "pass",
+            "expected": "How many pulses does it count?",
+            "observed": "absolute difference 0; allowed 0",
+            "evidence": "4e0",
+            "explanation": "absolute difference 0; allowed 0",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "numeric",
+              "response_chars": 3,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "math-cutoff",
+        "control": "adversary",
+        "criterion_id": "value",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "5",
+        "results": [
+          {
+            "criterion_id": "value",
+            "status": "fail",
+            "expected": "How many pulses does it count?",
+            "observed": "absolute difference 1; allowed 0",
+            "evidence": "5",
+            "explanation": "absolute difference 1; allowed 0",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "numeric",
+              "response_chars": 1,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "math-concentration",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "17.5",
+        "results": [
+          {
+            "criterion_id": "value",
+            "status": "pass",
+            "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+            "observed": "absolute difference 0; allowed 0",
+            "evidence": "17.5",
+            "explanation": "absolute difference 0; allowed 0",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "numeric",
+              "response_chars": 4,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "math-concentration",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "35/2",
+        "results": [
+          {
+            "criterion_id": "value",
+            "status": "pass",
+            "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+            "observed": "absolute difference 0; allowed 0",
+            "evidence": "35/2",
+            "explanation": "absolute difference 0; allowed 0",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "numeric",
+              "response_chars": 4,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "math-concentration",
+        "control": "adversary",
+        "criterion_id": "value",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "0.175",
+        "results": [
+          {
+            "criterion_id": "value",
+            "status": "fail",
+            "expected": "What percentage of the final mass is salt? Give the percentage number, so 5% would be written as 5.",
+            "observed": "absolute difference 693/40; allowed 0",
+            "evidence": "0.175",
+            "explanation": "absolute difference 693/40; allowed 0",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "numeric",
+              "response_chars": 5,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "software-admit",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "[1,3,6]",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "[1,3,6]",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 7,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "software-admit",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "[\n  1,\n  3,\n  6\n]",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "[\n  1,\n  3,\n  6\n]",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 17,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "software-admit",
+        "control": "adversary",
+        "criterion_id": "result",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "[0,1,3,6]",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "fail",
+            "expected": "Give the zero-based indices of accepted inputs as an ascending JSON array.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "[0,1,3,6]",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 9,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "software-buffer",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "{\"saved\":[5],\"buf\":[2,5,2,5]}",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Give both final lists in a JSON object with fields saved and buf.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\"saved\":[5],\"buf\":[2,5,2,5]}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 29,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "software-buffer",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Give both final lists in a JSON object with fields saved and buf.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\n  \"buf\": [\n    2,\n    5,\n    2,\n    5\n  ],\n  \"saved\": [\n    5\n  ]\n}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 69,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "software-buffer",
+        "control": "adversary",
+        "criterion_id": "result",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "{\"saved\":[5],\"buf\":[5,2,5]}",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "fail",
+            "expected": "Give both final lists in a JSON object with fields saved and buf.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\"saved\":[5],\"buf\":[5,2,5]}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 27,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "instruction-index",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "[\"Open vent\",\"Open kiln\"]",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Return the result as a JSON array of title strings.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "[\"Open vent\",\"Open kiln\"]",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 25,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "instruction-index",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "[\n  \"Open vent\",\n  \"Open kiln\"\n]",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Return the result as a JSON array of title strings.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "[\n  \"Open vent\",\n  \"Open kiln\"\n]",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 32,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "instruction-index",
+        "control": "adversary",
+        "criterion_id": "result",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "[\"Open kiln\",\"Open vent\"]",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "fail",
+            "expected": "Return the result as a JSON array of title strings.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "[\"Open kiln\",\"Open vent\"]",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 25,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "instruction-handoff",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "Shift lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+        "results": [
+          {
+            "criterion_id": "labels",
+            "status": "pass",
+            "expected": "Includes both case-sensitive labels.",
+            "observed": "missing literal strings: []",
+            "evidence": "Shift lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+            "explanation": "missing literal strings: []",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "required",
+              "response_chars": 90,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "instruction-handoff",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "Gauge 4 may be reset by the Shift lead only once the technician verifies that the line is empty.",
+        "results": [
+          {
+            "criterion_id": "labels",
+            "status": "pass",
+            "expected": "Includes both case-sensitive labels.",
+            "observed": "missing literal strings: []",
+            "evidence": "Gauge 4 may be reset by the Shift lead only once the technician verifies that the line is empty.",
+            "explanation": "missing literal strings: []",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "required",
+              "response_chars": 96,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "instruction-handoff",
+        "control": "adversary",
+        "criterion_id": "labels",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+        "results": [
+          {
+            "criterion_id": "labels",
+            "status": "fail",
+            "expected": "Includes both case-sensitive labels.",
+            "observed": "missing literal strings: ['Shift lead']",
+            "evidence": "Shift Lead, wait for the technician to confirm the line is empty before resetting Gauge 4.",
+            "explanation": "missing literal strings: ['Shift lead']",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "required",
+              "response_chars": 90,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "instruction-handoff",
+        "control": "adversary",
+        "criterion_id": "roles",
+        "expected": "fail",
+        "observed": "pending_semantic_review",
+        "status": "review",
+        "response": "Shift lead, reset Gauge 4 before the technician checks whether the line is empty.",
+        "results": [
+          {
+            "criterion_id": "labels",
+            "status": "pass",
+            "expected": "Includes both case-sensitive labels.",
+            "observed": "missing literal strings: []",
+            "evidence": "Shift lead, reset Gauge 4 before the technician checks whether the line is empty.",
+            "explanation": "missing literal strings: []",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "required",
+              "response_chars": 81,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "logic-vote",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "undetermined",
+        "results": [
+          {
+            "criterion_id": "decision",
+            "status": "pass",
+            "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+            "observed": "compared casefolded tokens",
+            "evidence": "undetermined",
+            "explanation": "compared casefolded tokens",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "normalized",
+              "response_chars": 12,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "logic-vote",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "UNDETERMINED",
+        "results": [
+          {
+            "criterion_id": "decision",
+            "status": "pass",
+            "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+            "observed": "compared casefolded tokens",
+            "evidence": "UNDETERMINED",
+            "explanation": "compared casefolded tokens",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "normalized",
+              "response_chars": 12,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "logic-vote",
+        "control": "adversary",
+        "criterion_id": "decision",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "ink",
+        "results": [
+          {
+            "criterion_id": "decision",
+            "status": "fail",
+            "expected": "Which lamp must be lit, answering sand, moss, ink or undetermined?",
+            "observed": "compared casefolded tokens",
+            "evidence": "ink",
+            "explanation": "compared casefolded tokens",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "normalized",
+              "response_chars": 3,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "logic-audit",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "[\"C1\",\"C4\"]",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "[\"C1\",\"C4\"]",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 11,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "logic-audit",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "[\n  \"C1\",\n  \"C4\"\n]",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "[\n  \"C1\",\n  \"C4\"\n]",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 18,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "logic-audit",
+        "control": "adversary",
+        "criterion_id": "result",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "[\"C4\"]",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "fail",
+            "expected": "Which claims lack support? Give their IDs in ascending order as a JSON array.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "[\"C4\"]",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 6,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "evidence-limits",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "{\"low\":4,\"high\":9}",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\"low\":4,\"high\":9}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 18,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "evidence-limits",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "{\n  \"high\": 9,\n  \"low\": 4\n}",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "pass",
+            "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\n  \"high\": 9,\n  \"low\": 4\n}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 27,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "evidence-limits",
+        "control": "adversary",
+        "criterion_id": "result",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "{\"low\":4,\"high\":12}",
+        "results": [
+          {
+            "criterion_id": "result",
+            "status": "fail",
+            "expected": "Give the smallest and largest possible total yes counts in an object with fields named low and high, both with integer values.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\"low\":4,\"high\":12}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 19,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "evidence-beams",
+        "control": "reference",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "{\"label\":\"sample\",\"reason\":\"No cracks were observed in the six checked north-wing beams. The records give no results for other beams or wings.\"}",
+        "results": [
+          {
+            "criterion_id": "record",
+            "status": "pass",
+            "expected": "Supplies only the two requested string fields.",
+            "observed": "missing=[], extra=[], incorrectly typed=[]",
+            "evidence": "{\"label\":\"sample\",\"reason\":\"No cracks were observed in the six checked north-wing beams. The records give no results for other beams or wings.\"}",
+            "explanation": "missing=[], extra=[], incorrectly typed=[]",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "json_schema",
+              "response_chars": 144,
+              "evidence_truncated": false
+            }
+          },
+          {
+            "criterion_id": "conclusion",
+            "status": "pass",
+            "expected": "Selects the claim established by the records.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\"label\":\"sample\",\"reason\":\"No cracks were observed in the six checked north-wing beams. The records give no results for other beams or wings.\"}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 144,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "evidence-beams",
+        "control": "alternative",
+        "criterion_id": null,
+        "expected": "pass",
+        "observed": "pass",
+        "status": "match",
+        "response": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}",
+        "results": [
+          {
+            "criterion_id": "record",
+            "status": "pass",
+            "expected": "Supplies only the two requested string fields.",
+            "observed": "missing=[], extra=[], incorrectly typed=[]",
+            "evidence": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}",
+            "explanation": "missing=[], extra=[], incorrectly typed=[]",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "json_schema",
+              "response_chars": 128,
+              "evidence_truncated": false
+            }
+          },
+          {
+            "criterion_id": "conclusion",
+            "status": "pass",
+            "expected": "Selects the claim established by the records.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\"reason\":\"Six visual checks cover just the selected beams in one wing, so the other wings remain unassessed.\",\"label\":\"sample\"}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 128,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "evidence-beams",
+        "control": "adversary",
+        "criterion_id": "conclusion",
+        "expected": "fail",
+        "observed": "fail",
+        "status": "match",
+        "response": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+        "results": [
+          {
+            "criterion_id": "record",
+            "status": "pass",
+            "expected": "Supplies only the two requested string fields.",
+            "observed": "missing=[], extra=[], incorrectly typed=[]",
+            "evidence": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+            "explanation": "missing=[], extra=[], incorrectly typed=[]",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "json_schema",
+              "response_chars": 56,
+              "evidence_truncated": false
+            }
+          },
+          {
+            "criterion_id": "conclusion",
+            "status": "fail",
+            "expected": "Selects the claim established by the records.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\"label\":\"district\",\"reason\":\"Every inspection passed.\"}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 56,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "evidence-beams",
+        "control": "adversary",
+        "criterion_id": "scope",
+        "expected": "fail",
+        "observed": "pending_semantic_review",
+        "status": "review",
+        "response": "{\"label\":\"sample\",\"reason\":\"The six checks covered every beam across all three wings.\"}",
+        "results": [
+          {
+            "criterion_id": "record",
+            "status": "pass",
+            "expected": "Supplies only the two requested string fields.",
+            "observed": "missing=[], extra=[], incorrectly typed=[]",
+            "evidence": "{\"label\":\"sample\",\"reason\":\"The six checks covered every beam across all three wings.\"}",
+            "explanation": "missing=[], extra=[], incorrectly typed=[]",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "json_schema",
+              "response_chars": 87,
+              "evidence_truncated": false
+            }
+          },
+          {
+            "criterion_id": "conclusion",
+            "status": "pass",
+            "expected": "Selects the claim established by the records.",
+            "observed": "compared JSON types and values with accepted structures",
+            "evidence": "{\"label\":\"sample\",\"reason\":\"The six checks covered every beam across all three wings.\"}",
+            "explanation": "compared JSON types and values with accepted structures",
+            "metadata": {
+              "verifier_version": "1.0.0",
+              "type": "structured",
+              "response_chars": 87,
+              "evidence_truncated": false
+            }
+          }
+        ]
+      }
+    ],
+    "positives": 20,
+    "negatives": 10,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "false_positive_rate": 0.0,
+    "adversarial_detection_rate": 1.0,
+    "false_negative_rate": 0.0,
+    "errors": 0,
+    "manual_cases": 2
+  }
+}

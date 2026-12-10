@@ -1,0 +1,12 @@
+{
+  "compose_version": "5.3.1",
+  "uid": "10001",
+  "api_health": "ok",
+  "unauthenticated_data_status": 401,
+  "executed_tasks": 2,
+  "stored_responses": 4,
+  "run_id": "83556535-3c04-4023-845d-e2e1ddf6a458",
+  "authenticated_browser_overview": "verified",
+  "bind": "127.0.0.1",
+  "deployment": "temporary isolated Compose project"
+}

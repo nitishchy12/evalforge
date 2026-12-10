@@ -1,0 +1,24 @@
+........................................................................ [ 61%]
+..............................................                           [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.13-final-0 _______________
+
+Name                 Stmts   Miss  Cover   Missing
+--------------------------------------------------
+app/__init__.py          0      0   100%
+app/access.py           36      0   100%
+app/api.py             197      2    99%   161, 260
+app/assessment.py      249      1    99%   202
+app/benchmark.py       153      0   100%
+app/cli.py              47      4    91%   26-27, 39, 65
+app/experiments.py     242      3    99%   364, 397-398
+app/judge.py            63      4    94%   66-67, 96-97
+app/numbers.py          23      0   100%
+app/providers.py       201      7    97%   186, 198, 203, 214, 223, 248, 307
+app/reporting.py        38      1    97%   58
+app/storage.py          25      0   100%
+app/verifiers.py       167      8    95%   54, 57-58, 76, 106, 133, 188, 215
+--------------------------------------------------
+TOTAL                 1441     30    98%
+Coverage XML written to file reports/verification/coverage.xml
+118 passed in 25.37s
