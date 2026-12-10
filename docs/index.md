@@ -1,5 +1,7 @@
 # EvalForge
 
+[Explore the read-only workspace](https://nitishchy12.github.io/evalforge/demo/) or [connect the workspace to a local API](workspace.md).
+
 Run two candidate responses against the same versioned tasks, inspect every grading decision, and export the evidence. The default experiment runs locally using SQLite and two scripted providers.
 
 ## Five-minute evaluation

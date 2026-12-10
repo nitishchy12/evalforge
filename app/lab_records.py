@@ -21,10 +21,14 @@ records = Table(
 )
 
 
-def run_submission(engine: Engine, task: str, response: str) -> dict[str, Any]:
+def run_submission(
+    engine: Engine, task: str, response: str, rationale: str | None = None
+) -> dict[str, Any]:
     """Execute one bounded fixture and atomically store its observations."""
     if len(response) > 8192:
         raise ValueError("response exceeds 8192 characters")
+    if rationale is not None and len(rationale) > 4000:
+        raise ValueError("rationale exceeds 4000 characters")
     for catalog, grader in ((list_labs, grade_lab), (list_extensions, grade_extension)):
         for spec in catalog():
             if spec["id"] != task:
@@ -46,6 +50,8 @@ def run_submission(engine: Engine, task: str, response: str) -> dict[str, Any]:
                     json.dumps(spec, sort_keys=True).encode()
                 ).hexdigest(),
             }
+            if rationale is not None:
+                entry["rationale"] = rationale
             with engine.begin() as conn:
                 conn.execute(insert(records).values(id=entry["id"], evidence=entry))
             return entry

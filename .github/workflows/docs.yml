@@ -22,6 +22,14 @@ jobs:
         with:
           version: "0.11.32"
       - run: uv run --locked --group docs mkdocs build --strict
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: uv run --locked python -m scripts.frontend_fixtures
+      - run: npm ci && npm run build -- --outDir ../site/demo
+        working-directory: frontend
+        env:
+          VITE_STATIC_DEMO: "1"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

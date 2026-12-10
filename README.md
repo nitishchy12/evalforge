@@ -2,6 +2,10 @@
 
 **Evidence-based evaluation of LLM responses on original, versioned tasks.**
 
+The React workspace opens at **http://localhost:8080** after `docker compose up --build`. It starts in read-only fixture mode. To review private runs, obtain the local token with `docker compose exec api python -m app.cli token` and enter it in **Settings → Connect**. The original Streamlit interface remains available at port 8501. [Frontend architecture and development](docs/workspace.md) · [Endpoint coverage](docs/frontend-review.md)
+
+![Evaluation workspace, showing recorded outcomes and paired regressions](reports/screenshots/v1.1/dark-overview.png)
+
 EvalForge includes four bounded engineering and evidence-grounding labs, an installable Python SDK, and versioned rubric authoring. Run `uv run evalforge labs list` to see the prompts and `uv run evalforge labs audit` to replay their controls. The dashboard includes **Benchmark labs** and **Rubric Studio**. Experimental exercises cover tool use, memory, retrieval, artifacts, reinforcement learning and imported transcripts. [SDK guide](docs/sdk.md) · [Lab specifications](benchmarks/labs/README.md) · [Experimental exercises](docs/extensions.md) · [Learning workshop](docs/handbook.md)
 
 The 1.0 release suite passed **196 tests** on Linux with Python 3.12. The standalone SQL repair benchmark accepts two independently structured queries and rejects the broken starter. The SDK also supports historical response imports and statistical analysis. [SQL repair exercise](docs/repo-repair.md) · [Historical import guide](docs/archived-responses.md) · [Metric definitions](docs/metrics.md) · [Release scope](docs/phase-status.md)

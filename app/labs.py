@@ -222,6 +222,7 @@ def audit_labs() -> list[dict[str, Any]]:
             rows.append(
                 {
                     **result,
+                    "response": json.dumps(candidate, ensure_ascii=False),
                     "control": name,
                     "expected": expected,
                     "matched": result["passed"] == expected,

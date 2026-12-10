@@ -19,3 +19,7 @@ build/
 *.egg-info/
 /junit.xml
 /coverage.xml
+node_modules/
+frontend/public/fixtures/
+frontend/playwright-report/
+frontend/test-results/

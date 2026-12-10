@@ -1,0 +1,145 @@
+.rv-work {
+  max-width: 85rem;
+  margin-inline: auto;
+  color: inherit;
+}
+.rv-work h1 {
+  margin: 0 0 1rem;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.8rem, 3vw, 2.65rem);
+}
+.rv-work h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.65rem;
+}
+.rv-card {
+  padding: clamp(1rem, 2vw, 1.6rem);
+  margin-block: 1rem;
+  border: 1px solid var(--border, #697584);
+  border-radius: 0.7rem;
+  background: var(--surface, transparent);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.rv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.rv-grid > .rv-card {
+  margin-block: 0 1rem;
+}
+.rv-actions,
+.rv-inline {
+  display: flex;
+  align-items: end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.rv-work label:not(.rv-choice):not(.rv-toggle) {
+  display: grid;
+  gap: 0.38rem;
+  margin-block: 0.75rem;
+  font-weight: 550;
+  font-size: 0.91rem;
+}
+.rv-work input:not([type="checkbox"]):not([type="radio"]),
+.rv-work textarea,
+.rv-work select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.58rem 0.7rem;
+  border: 1px solid var(--border, #697584);
+  background: var(--surface, Canvas);
+  color: inherit;
+  border-radius: 0.4rem;
+  font: inherit;
+  box-sizing: border-box;
+}
+.rv-work textarea {
+  min-height: 4rem;
+  resize: vertical;
+}
+.rv-work fieldset {
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--border, #697584);
+  padding: 0.5rem 0 1rem;
+  margin-top: 1rem;
+}
+.rv-work legend {
+  font-weight: 650;
+  padding-right: 0.5rem;
+}
+.rv-work button,
+.rv-choice {
+  padding: 0.48rem 0.78rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border, #697584);
+  font: inherit;
+  background: var(--surface, Canvas);
+  color: inherit;
+  cursor: pointer;
+}
+.rv-work button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.rv-work button[aria-pressed="true"],
+.rv-choice:has(input:checked) {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.rv-toggle,
+.rv-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block: 0.4rem;
+  font-size: 0.9rem;
+}
+.rv-work summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.rv-work details {
+  margin-top: 0.75rem;
+}
+.rv-work pre,
+.rv-prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rv-scroll {
+  overflow: auto;
+  max-height: 22rem;
+}
+.rv-error {
+  font-weight: bold;
+  border-inline-start: 3px solid #cb452b;
+  padding: 0.6rem;
+}
+.rv-note {
+  font-size: 0.9rem;
+}
+.rv-work :focus-visible {
+  outline: 3px solid #558be0;
+  outline-offset: 2px;
+}
+.rv-work .rv-link {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+.rv-work kbd {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+@media (max-width: 700px) {
+  .rv-grid {
+    grid-template-columns: 1fr;
+  }
+  .rv-work .rv-inline {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

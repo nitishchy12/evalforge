@@ -23,6 +23,7 @@ from app.benchmark import Task, dataset_checksum, load_tasks
 from app.lab_api import router as lab_router
 from app.providers import ProviderSpec
 from app.reporting import export
+from app.review_queue import router as review_router
 from app.storage import database, generations, results
 
 Data = dict[str, Any]
@@ -123,9 +124,10 @@ def make_app(engine: Engine | None = None, *, access_token: str | None = None) -
                 api.state.db.dispose()
 
     api = FastAPI(
-        title="EvalForge", version="1.0.0", lifespan=lifespan, dependencies=[Depends(authorize)]
+        title="EvalForge", version="1.1.0", lifespan=lifespan, dependencies=[Depends(authorize)]
     )
     api.include_router(lab_router)
+    api.include_router(review_router)
     api.add_middleware(
         TrustedHostMiddleware,
         allowed_hosts=["localhost", "127.0.0.1", "api", "testserver", "[::1]"],

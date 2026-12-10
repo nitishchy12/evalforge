@@ -42,5 +42,19 @@ def test_public_sdk_round_trip(tmp_path):
             path = "/labs/submissions/" + stored.json()["id"]
             assert client.get(path).status_code == 401
             assert client.get(path, headers=headers).json() == stored.json()
+            chart = client.post(
+                "/labs/dispatch-chart/submissions",
+                headers=headers,
+                json={
+                    "response": '{"preferred":"A","leader":"Nacre","margin":4}',
+                    "rationale": "The bar labels show a four-crate margin.",
+                },
+            )
+            assert chart.status_code == 201 and chart.json()["result"]["passed"]
+            retrieved = client.get("/labs/submissions/" + chart.json()["id"], headers=headers)
+            assert retrieved.json()["rationale"] == "The bar labels show a four-crate margin."
+            assert client.get("/labs/controls").status_code == 401
+            controls = client.get("/labs/controls", headers=headers).json()
+            assert len(controls) == 35 and all(c["matched"] and c["response"] for c in controls)
     finally:
         engine.dispose()

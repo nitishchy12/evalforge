@@ -261,10 +261,12 @@ def audit_extensions() -> list[dict[str, Any]]:
     for task in _TASKS:
         for control in ("reference", "alternative", "baseline"):
             expected = control != "baseline"
-            row = grade_extension(task.id, json.dumps(getattr(task, control)))
+            response = json.dumps(getattr(task, control))
+            row = grade_extension(task.id, response)
             rows.append(
                 {
                     **row,
+                    "response": response,
                     "control": control,
                     "expected": expected,
                     "matched": row["passed"] == expected,
