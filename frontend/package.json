@@ -1,6 +1,6 @@
 {
   "name": "evalforge-workspace",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "overrides": {"dompurify":"3.5.1","katex":"$katex"},

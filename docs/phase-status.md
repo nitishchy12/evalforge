@@ -1,5 +1,7 @@
 # Release scope and next experiments
 
+**v1.1.1:** The [React workspace](https://nitishchy12.github.io/evalforge/demo/) is the primary browser interface. The legacy reviewer is opt-in via Compose's `legacy` profile.
+
 | Phase | Delivered evidence | Remaining work |
 |---|---|---|
 | Discovery | Primary-source registry, historical case and architecture decision record | Recheck rolling catalogs before collecting a new live dataset |

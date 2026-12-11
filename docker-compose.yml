@@ -22,6 +22,7 @@ services:
       timeout: 4s
       retries: 5
   dashboard:
+    profiles: [legacy]
     build: .
     image: evalforge:local
     command: ["streamlit","run","dashboard/app.py","--server.address=0.0.0.0","--server.port=8501"]

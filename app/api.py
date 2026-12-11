@@ -124,7 +124,7 @@ def make_app(engine: Engine | None = None, *, access_token: str | None = None) -
                 api.state.db.dispose()
 
     api = FastAPI(
-        title="EvalForge", version="1.1.0", lifespan=lifespan, dependencies=[Depends(authorize)]
+        title="EvalForge", version="1.1.1", lifespan=lifespan, dependencies=[Depends(authorize)]
     )
     api.include_router(lab_router)
     api.include_router(review_router)

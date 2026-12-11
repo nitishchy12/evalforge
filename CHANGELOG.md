@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+React is the default Compose interface on port 8080. The repository and documentation now lead with the public workspace, its evidence gallery and the current architecture. The legacy interface is opt-in.
+
 ## 1.1.0 — frontend migration
 
 Adds a React evaluation workspace, read-only fixture adapter, same-origin local API integration, blind review drafts and lab rationale capture. The legacy Streamlit UI and original reports remain available.

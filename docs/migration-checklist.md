@@ -6,7 +6,7 @@
 - [x] Capture real desktop, light and mobile screenshots under reports/screenshots/v1.1.
 - [x] Add source and container start instructions, browser CI and Pages packaging.
 - [x] Verify backend (197 tests), frontend components (8), browser workflows (18), production build, nginx container responses and fixture availability.
-- [ ] Check hosted CI on frontend/v1.1 and resolve failures.
-- [ ] Verify main deployment, demo, downloadable artifacts and release.
+- [x] Check hosted CI on frontend/v1.1 and resolve failures.
+- [x] Verify main deployment, demo, downloadable artifacts and release.
 
-Only mark the last two items complete against remote evidence; local builds do not establish deployment.
+Evidence: [workflow results](https://github.com/nitishchy12/evalforge/actions/runs/48558397335), [Pages deployment](https://github.com/nitishchy12/evalforge/actions/runs/48558397388) and [v1.1.0 release](https://github.com/nitishchy12/evalforge/releases/tag/v1.1.0).

@@ -8,4 +8,5 @@ plugins:
 hooks:
   - scripts/docs_links.py
 theme:
+  custom_dir: docs-theme
   name: readthedocs

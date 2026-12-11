@@ -1,5 +1,7 @@
 # EvalForge — Evidence-Based LLM Response Evaluation
 
+[Explore the current React workspace](https://nitishchy12.github.io/evalforge/demo/). The earlier delivery milestones below are historical.
+
 ## Portfolio description
 
 Built a Python framework for comparing LLM responses on 30 original tasks using deterministic checks, evidence-anchored rubrics and blinded review. Two offline fixtures each passed the objective checks on 15 of 20 development tasks. Pairing their results exposed three gains and four regressions among 17 tasks with known outcomes on both sides.
@@ -7,7 +9,7 @@ Built a Python framework for comparing LLM responses on 30 original tasks using 
 ## Resume bullets
 
 - Developed 30 versioned tasks across five capability areas, with validated schemas, reference derivations and targeted near misses. The objective verifiers accepted 61 positive controls and rejected 33 incorrect controls at their targeted criterion.
-- Built a FastAPI experiment service and Streamlit dashboard that preserve provider outputs, task snapshots, verifier evidence and blinded review decisions. Validated the application with 118 tests and 98% application line coverage, including a development workflow that persisted 40 fixture responses and 20 comparisons for export.
+- Built a FastAPI experiment service and original v1.0 reviewer that preserve provider outputs, task snapshots, verifier evidence and blinded review decisions. Validated the application with 118 tests and 98% application line coverage, including a development workflow that persisted 40 fixture responses and 20 comparisons for export.
 - Implemented paired regression analysis with family-level resampling and explicit missingness. On two scripted response profiles, the analysis identified three improvements, four regressions and three unresolved pairs despite equal objective success rates.
 
 ## Interview preparation

@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--report", type=Path, default=Path("reports/development/experiment.json"))
-    parser.add_argument("--output", type=Path, default=Path("reports/screenshots"))
+    parser.add_argument("--output", type=Path, default=Path("reports/screenshots/archive/streamlit-v1.0"))
     parser.add_argument("--port", type=int, default=8501)
     parser.add_argument("--token-file", type=Path, default=Path("var/access-token"))
     args = parser.parse_args()

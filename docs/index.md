@@ -4,7 +4,11 @@
 
 Run two candidate responses against the same versioned tasks, inspect every grading decision, and export the evidence. The default experiment runs locally using SQLite and two scripted providers.
 
-## Five-minute evaluation
+## Open the local workspace
+
+Run `docker compose up --build` and open [localhost:8080](http://localhost:8080). The public demo needs no installation.
+
+## Five-minute CLI evaluation
 
 From a checkout, run the following commands with Python 3.12 and uv installed.
 

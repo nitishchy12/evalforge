@@ -14,9 +14,9 @@ In a second terminal:
 
     cd frontend
     npm ci
-    npm run dev
+    npm run dev -- --port 8080 --strictPort
 
-Open the printed loopback address. Connect in Settings with the token printed privately by `uv run evalforge token`. For containers, use `docker compose up --build`; the workspace, API and legacy Streamlit UI bind to loopback ports 8080, 8000 and 8501.
+Open the printed loopback address. Connect in Settings with the token printed privately by `uv run evalforge token`. For containers, use `docker compose up --build`; open the React workspace at http://localhost:8080. The local API binds to port 8000. For historical comparisons only, add `--profile legacy` before `up` to enable Streamlit on port 8501.
 
 ## Architecture
 
